@@ -1,0 +1,9 @@
+{
+  "name": "expediente-equipamiento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Expediente técnico de la especialidad de Equipamiento (NTS 113, 110 y 119 - MINSA)",
+  "scripts": {
+    "dev": "npx serve . -l 3000"
+  }
+}
