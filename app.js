@@ -685,7 +685,7 @@ async function cloudLogin(){sb=supabase.createClient(CFG.url,CFG.key,{auth:{pers
  if(!MEMB.length){authUI(`<h1>Cuenta sin entidad</h1><p class="anote">Tu usuario (${esc(ME.email)}) aún no está asignado a ninguna entidad. Pide al administrador de tu entidad que te agregue.</p><button class="b" id="lout">Cerrar sesión</button>`);$('#lout').onclick=()=>sb.auth.signOut().then(()=>location.reload());return new Promise(()=>{})}
  let m=MEMB.find(x=>x.id===LS.get('ent'));
  if(!m&&MEMB.length>1)m=await new Promise(ok=>{authUI(`<h1>Elige la entidad</h1><div class="pl">${MEMB.map((x,i)=>`<div class="it"><div><b>${esc(x.nombre)}</b><br><small>${ROLN[x.rol]}</small></div><button class="b s p" data-i="${i}">Entrar</button></div>`).join('')}</div>`);$('#auth').onclick=e=>{const i=e.target.dataset.i;if(i!=null)ok(MEMB[+i])}});
- m=m||MEMB[0];ENT=m.id;ENTN=m.nombre;ROL=m.rol;RO=ROL==='revisor';LS.set('ent',ENT);CL=true;$('#auth').hidden=true;document.body.classList.toggle('ro',RO);
+ m=m||MEMB[0];ENT=m.id;ENTN=m.nombre;ROL=m.rol;RO=ROL==='revisor';LS.set('ent',ENT);CL=true;{const au=$('#auth');if(au)au.hidden=true}document.body.classList.toggle('ro',RO);
  evento('inicio_sesion');idle();userBtn()}
 function idle(){let t=Date.now();const up=()=>{t=Date.now()};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,up,{passive:true}));
  setInterval(async()=>{if(Date.now()-t>30*60e3){await sb.auth.signOut();sessionStorage.setItem('eqx_idle','1');location.reload()}},30e3)}
@@ -696,7 +696,7 @@ function cuentaDlg(){dlg(`<h2>Mi cuenta</h2><div class="pl"><div class="it"><div
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
  on('cOut',async()=>{evento('cierre_sesion');await sb.auth.signOut();LS.del('ent');location.reload()});
  on('cEnt',()=>{LS.del('ent');LS.del('last');location.reload()});
- on('cPw',async()=>{closeD();await pwForm('Cambiar contraseña');$('#auth').hidden=true});
+ on('cPw',async()=>{closeD();await pwForm('Cambiar contraseña');{const au=$('#auth');if(au)au.hidden=true}});
  on('cUsr',usuariosDlg);on('cAud',audDlg)}
 async function usuariosDlg(){dlg('<h2>Usuarios de la entidad</h2><p class="mu">Cargando…</p>');const{data,error}=await sb.rpc('miembros_de',{ent:ENT});if(error){dlg(`<h2>Usuarios</h2><p>${esc(error.message)}</p><button class="b" data-x>Cerrar</button>`);return}
  dlg(`<h2>Usuarios de ${esc(ENTN)}</h2><div class="scroll"><table><thead><tr><th>Correo</th><th>Rol</th><th></th></tr></thead><tbody>${data.map(u=>`<tr data-u="${u.usuario_id}"><td>${esc(u.email)}</td><td><select data-rol>${Object.entries(ROLN).map(([k,v])=>`<option value="${k}"${k===u.rol?' selected':''}>${v}</option>`).join('')}</select></td><td>${u.usuario_id===ME.id?'<small>Tú</small>':'<button class="b s w" data-rm>Quitar</button>'}</td></tr>`).join('')}</tbody></table></div>
