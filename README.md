@@ -26,21 +26,24 @@ npx serve . -l 3000
 ```
 y abre http://localhost:3000. (Abrir `index.html` con doble clic no funciona: el navegador bloquea la lectura de los archivos .json.)
 
-## Dónde se guardan los datos
-- Proyectos, precios, fichas propias y **criterios de diseño** se guardan en el navegador (localStorage) de cada usuario.
-- Para llevarlos a otra computadora o compartirlos: **Exportar → Respaldo del proyecto (.json)** y luego **Proyectos → Importar**. Los criterios también se exportan e importan en Excel desde **Listado y metrado → Criterios de diseño**.
-- Si se requiere guardado en la nube con usuarios (varios especialistas trabajando en el mismo proyecto), el siguiente paso es agregar una base de datos (por ejemplo Supabase o Vercel Postgres) con inicio de sesión.
+## Usuarios y datos en la nube (Supabase)
+- La versión de Vercel exige **inicio de sesión**. Los proyectos y la biblioteca (precios, fichas propias, criterios, aparatos sanitarios) se guardan en Supabase, separados por **entidad**.
+- Roles: **Administrador** (usuarios y bitácora), **Especialista** (crea y edita), **Revisor** (solo ve y exporta).
+- Configuración paso a paso: `supabase/LEEME.md` (ejecutar `01_esquema.sql` y `02_primer_administrador.sql`).
+- Seguridad: Row Level Security por entidad, versiones de proyecto, bitácora de auditoría, cierre de sesión por inactividad y cabeceras CSP/HSTS en `vercel.json`.
 
 ## Archivos
 | Archivo | Contenido |
 |---|---|
-| `index.html` | La aplicación |
+| `index.html`, `app.js`, `pre.js` | La aplicación |
+| `config.js` | URL y clave publishable de Supabase |
+| `supabase/` | Scripts SQL y guía de configuración |
 | `base.json` | Normas NTS 113/110/119: UPSS, ambientes, equipamiento y catálogo estandarizado |
 | `eett.json` | Base de EE.TT. (Expediente S300.7 Piura, 14 jul 2025) |
 | `eett_norm.json` | Fichas normalizadas por reglas (formato A–H) |
 | `eett_opt.json` | Fichas optimizadas con comparación de marcas |
 | `img/` | Imágenes referenciales de las fichas |
-| `lib/` | Librerías locales: docx (Word) y SheetJS (Excel) |
+| `lib/` | Librerías locales: docx (Word), SheetJS y ExcelJS (Excel), supabase-js |
 | `vercel.json` | Configuración de caché y cabeceras |
 
 ## Actualizar la base de EE.TT.
