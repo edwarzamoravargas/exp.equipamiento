@@ -91,8 +91,12 @@ function bud(){const m=new Map();for(const r of R){if(r.pv!=='EQ'||!(r.qd>0))con
  const L2=[...m.values()].map(e=>({...e,pu:num(L.pu[e.code]),p:num(L.pu[e.code])*e.q}));
  const cd=L2.reduce((s,e)=>s+e.p,0),gg=cd*num(P.pct.gg)/100,ut=cd*num(P.pct.ut)/100,sub=cd+gg+ut,igv=sub*num(P.pct.igv)/100;
  return{L:L2,cd,gg,ut,sub,igv,tot:sub+igv,sin:L2.filter(e=>!e.pu).length}}
+const UPS_SOP=/^(ADMINISTRACI|GESTI[OÓ]N DE LA INFORMACI|TRANSPORTE|CASA DE FUERZA|CADENA DE FR|CENTRAL DE GASES|ALMAC[EÉ]N|LAVANDER|TALLERES|SALUD AMBIENTAL|SALA DE USO M|CASA MATERNA|RESIDENCIA)/;
+function tipoU(n){let t=UP(n).replace(/\s*-\s*(EQUIPAMIENTO|EQUIPO)\s+COMPLEMENTARIO.*$/,'').replace(/^EQUIPAMIENTO COMPLEMENTARIO\s*-\s*/,'').replace(/\s*-.*$/,'').trim();
+ if(/^ACTIVIDAD/.test(t))return['ACT',t];if(/^UPSS\s/.test(t))return['UPSS',t.slice(5)];if(/^UPS\s/.test(t))return['UPS',t.slice(4)];return[UPS_SOP.test(t)?'UPS':'UPSS',t]}
+function cuentaU(){const m={UPSS:new Set(),UPS:new Set(),ACT:new Set()};for(const k in P.sel){const a=N.amb[aiOf(k)];if(!a)continue;const[t,b]=tipoU(N.upss[a[0]]);m[t].add(b.normalize('NFD').replace(/[\u0300-\u036f]/g,''))}return{upss:m.UPSS.size,ups:m.UPS.size,act:m.ACT.size}}
 function stats(){const u=new Set(),c=new Set();let und=0,EQ=0,OC=0;for(const r of R){u.add(r.u);c.add(r.code);const q=num(r.qd);und+=q;if(r.pv==='EQ')EQ+=q;else OC+=q}
- let amb=0;for(const i in P.sel)amb+=Math.max(1,num(P.sel[i].n)||1);return{upss:u.size,amb,items:R.length,codes:c.size,und,EQ,OC}}
+ let amb=0;for(const i in P.sel)amb+=Math.max(1,num(P.sel[i].n)||1);const cu=cuentaU();return{upss:u.size,nUPSS:cu.upss,nUPS:cu.ups,nACT:cu.act,amb,items:R.length,codes:c.size,und,EQ,OC}}
 function sp(code){return L.sp[code]||{}}
 function hasSp(code){const s=L.sp[code];return!!(s&&(s.car||s.w||s.v))}
 function weeks(){return P.crono.reduce((m,c)=>Math.max(m,num(c.i)+num(c.d)),0)}
@@ -447,7 +451,7 @@ function memGen(){const st=stats(),b=bud(),nm=NORMAS[P.norma],W=weeks();const by
  ['gen','1. Generalidades',`El presente documento corresponde a la especialidad de Equipamiento del expediente técnico del proyecto «${P.nombre||'—'}»${P.cui?', con CUI N° '+P.cui:''}.\nEntidad: ${P.entidad||'—'}.\nUbicación: ${P.ubic||'—'}.\nCategoría del establecimiento de salud: ${P.cat||'—'}.`],
  ['obj','2. Objetivo','Definir el equipamiento de los ambientes prestacionales y complementarios del Programa Médico Arquitectónico (PMA): su cantidad, especificaciones técnicas, requerimientos de instalación, presupuesto y plazos de adquisición, instalación y puesta en marcha, de acuerdo con la normativa técnica vigente.'],
  ['norm','3. Base normativa',`• ${nm.t} «${nm.d}», aprobada por ${nm.rm}.\n• Ley N° 29459, Ley de los Productos Farmacéuticos, Dispositivos Médicos y Productos Sanitarios.\n• Ley N° 32069, Ley General de Contrataciones Públicas, y su Reglamento.\n• Reglamento Nacional de Edificaciones.`],
- ['alc','4. Alcance',`El equipamiento comprende ${st.upss} UPSS/UPS, ${fi(st.amb)} ambientes y ${fi(st.codes)} códigos de equipamiento, con un total de ${fi(st.und)} unidades: ${fi(st.EQ)} provistas por la especialidad de Equipamiento (EQ) y ${fi(st.OC)} provistas por la Obra Civil (OC).`],
+ ['alc','4. Alcance',`El equipamiento comprende ${st.nUPSS} UPSS y ${st.nUPS} UPS${st.nACT?` (además de ${st.nACT} actividades)`:''}, ${fi(st.amb)} ambientes y ${fi(st.codes)} códigos de equipamiento, con un total de ${fi(st.und)} unidades: ${fi(st.EQ)} provistas por la especialidad de Equipamiento (EQ) y ${fi(st.OC)} provistas por la Obra Civil (OC).`],
  ['desc','5. Descripción del equipamiento por UPSS/UPS',[...byU].map(([u,e])=>`• ${u}: ${e.a.size} tipos de ambiente y ${fi(e.q)} unidades de equipamiento. Ambientes: ${[...e.a].join('; ')}.`).join('\n')||'—'],
  ['gg','6. Clasificación por grupo genérico',Object.entries(gm).map(([k,g])=>`• ${GGL[k]||k}: ${fi(g.q)} unidades; costo EQ S/ ${fmt(g.p)}.`).join('\n')||'—'],
  ['pres','7. Presupuesto',`El presupuesto del equipamiento provisto por la especialidad de Equipamiento (EQ) asciende a S/ ${fmt(b.tot)}, que comprende: costo directo S/ ${fmt(b.cd)}; gastos generales S/ ${fmt(b.gg)}; utilidad S/ ${fmt(b.ut)}; e IGV S/ ${fmt(b.igv)}.`+(b.sin?`\nNota: ${b.sin} partidas no tienen precio unitario asignado a la fecha.`:'')],
@@ -469,7 +473,7 @@ $('#bFase').onclick=()=>{P.crono.push({n:'Nueva fase',i:weeks(),d:1});touchP();v
 /* ---------- resumen ---------- */
 function vRes(){const st=stats(),b=bud(),eq=R.filter(r=>r.pv==='EQ'),oc=R.filter(r=>r.pv==='OC');
  const uEQ=eq.reduce((s,r)=>s+num(r.qd),0),uOC=oc.reduce((s,r)=>s+num(r.qd),0);
- $('#rsk').innerHTML=[[fi(st.amb),'ambientes en el PMA'],[fi(uEQ),'unidades a cargo de Equipamiento (EQ)'],[fi(new Set(eq.filter(r=>num(r.qd)>0).map(r=>r.code)).size),'códigos de equipamiento'],['S/ '+fmt(b.tot),'presupuesto de equipamiento']].map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#rsk').innerHTML=[[fi(st.nUPSS+st.nUPS),`UPSS y UPS: ${st.nUPSS} UPSS · ${st.nUPS} UPS${st.nACT?` · ${st.nACT} actividades`:''}`],[fi(st.amb),'ambientes en el PMA'],[fi(uEQ),'unidades a cargo de Equipamiento (EQ)'],[fi(new Set(eq.filter(r=>num(r.qd)>0).map(r=>r.code)).size),'códigos de equipamiento'],['S/ '+fmt(b.tot),'presupuesto de equipamiento']].map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join('');
  const pf=PF.filter(([k])=>String(P[k]||'').trim()).length,sinCod=Object.values(P.sel).filter(x=>!String(x.cod||'').trim()).length;
  const nj=R.filter(r=>num(r.qd)<r.qn&&!r.com).length,C=codes(),cE=new Set(eq.filter(r=>num(r.qd)>0).map(r=>r.code)),sinPu=[...cE].filter(c=>!(num(L.pu[c])>0)).length;
  const ready=EE&&OPT&&NRM,cnt={opt:0,pro:0,nrm:0,base:0,sin:0};if(ready)C.forEach(c=>cnt[stOf(c.code)]++);
