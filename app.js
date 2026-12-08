@@ -646,7 +646,7 @@ async function xlsC(msg){msg('Preparando Excel…');await lib(EXJ);await Promise
 
 /* ---------- arranque ---------- */
 /* ---------- nube: Supabase (solo si existe config.js) ---------- */
-const CFG=window.EQX_CFG||null;let sb=null,CL=false,RO=false,ENT=null,ENTN='',ROL='',ME=null,MEMB=[];const CV={};
+const CFG=window.EQX_CFG||null;let PADM=false,DEMO=false;let sb=null,CL=false,RO=false,ENT=null,ENTN='',ROL='',ME=null,MEMB=[];const CV={};
 function cErr(e){return new Error((e&&e.message)||'Error de conexión')}
 async function cGet(id){if(id==='lib'){const{data,error}=await sb.from('bibliotecas').select('datos').eq('entidad_id',ENT).maybeSingle();if(error)throw cErr(error);return data?data.datos:null}
  const{data,error}=await sb.from('proyectos').select('datos,version').eq('id',id.slice(2)).maybeSingle();if(error)throw cErr(error);if(!data)return null;CV[id]=data.version;return data.datos}
@@ -686,17 +686,21 @@ async function cloudLogin(){sb=supabase.createClient(CFG.url,CFG.key,{auth:{pers
  let m=MEMB.find(x=>x.id===LS.get('ent'));
  if(!m&&MEMB.length>1)m=await new Promise(ok=>{authUI(`<h1>Elige la entidad</h1><div class="pl">${MEMB.map((x,i)=>`<div class="it"><div><b>${esc(x.nombre)}</b><br><small>${ROLN[x.rol]}</small></div><button class="b s p" data-i="${i}">Entrar</button></div>`).join('')}</div>`);$('#auth').onclick=e=>{const i=e.target.dataset.i;if(i!=null)ok(MEMB[+i])}});
  m=m||MEMB[0];ENT=m.id;ENTN=m.nombre;ROL=m.rol;RO=ROL==='revisor';LS.set('ent',ENT);CL=true;{const au=$('#auth');if(au)au.hidden=true}document.body.classList.toggle('ro',RO);
- evento('inicio_sesion');idle();userBtn()}
+ evento('inicio_sesion');idle();userBtn();DEMO=/^DEMO\b/i.test(ENTN);
+ try{const{data}=await sb.rpc('es_admin_plataforma');PADM=!!data}catch(e){}
+ if(DEMO){const d=document.createElement('div');d.className='demo-rib';d.textContent='Entorno de demostración · datos ficticios';document.body.appendChild(d);document.body.classList.add('demo')}}
 function idle(){let t=Date.now();const up=()=>{t=Date.now()};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,up,{passive:true}));
  setInterval(async()=>{if(Date.now()-t>30*60e3){await sb.auth.signOut();sessionStorage.setItem('eqx_idle','1');location.reload()}},30e3)}
 function userBtn(){const b=document.createElement('button');b.className='b s';b.id='bUser';b.title='Mi cuenta';b.setAttribute('aria-label','Mi cuenta');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
  $('.hd .acts').insertBefore(b,$('#bProy'));b.onclick=cuentaDlg;$('#sbfoot').textContent=ENTN+' · '+ROLN[ROL]}
 function cuentaDlg(){dlg(`<h2>Mi cuenta</h2><div class="pl"><div class="it"><div><b>${esc(ME.email)}</b><br><small>${esc(ENTN)} · ${ROLN[ROL]}${RO?' (solo lectura)':''}</small></div></div></div>
- <div class="bar" style="margin-top:12px">${ROL==='admin'?'<button class="b s p" id="cUsr">Usuarios de la entidad</button><button class="b s" id="cAud">Bitácora</button>':''}${MEMB.length>1?'<button class="b s" id="cEnt">Cambiar de entidad</button>':''}<button class="b s" id="cPw">Cambiar contraseña</button><button class="b s w" id="cOut">Cerrar sesión</button><button class="b s" data-x>Cerrar</button></div><div id="cmsg"></div>`);
+ <div class="bar" style="margin-top:12px">${PADM&&DEMO?'<button class="b s" id="cDemo">Restablecer demo</button>':''}${ROL==='admin'?'<button class="b s p" id="cUsr">Usuarios de la entidad</button><button class="b s" id="cAud">Bitácora</button>':''}${MEMB.length>1?'<button class="b s" id="cEnt">Cambiar de entidad</button>':''}<button class="b s" id="cPw">Cambiar contraseña</button><button class="b s w" id="cOut">Cerrar sesión</button><button class="b s" data-x>Cerrar</button></div><div id="cmsg"></div>`);
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
  on('cOut',async()=>{evento('cierre_sesion');await sb.auth.signOut();LS.del('ent');location.reload()});
  on('cEnt',()=>{LS.del('ent');LS.del('last');location.reload()});
  on('cPw',async()=>{closeD();await pwForm('Cambiar contraseña');{const au=$('#auth');if(au)au.hidden=true}});
+ on('cDemo',async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Restablecer? Se borran los cambios de la demo';return}
+  const{error}=await sb.rpc('restablecer_demo');if(error){$('#cmsg').innerHTML='<div class="msg">'+esc(error.message)+'</div>';return}LS.del('last');location.reload()});
  on('cUsr',usuariosDlg);on('cAud',audDlg)}
 async function usuariosDlg(){dlg('<h2>Usuarios de la entidad</h2><p class="mu">Cargando…</p>');const{data,error}=await sb.rpc('miembros_de',{ent:ENT});if(error){dlg(`<h2>Usuarios</h2><p>${esc(error.message)}</p><button class="b" data-x>Cerrar</button>`);return}
  dlg(`<h2>Usuarios de ${esc(ENTN)}</h2><div class="scroll"><table><thead><tr><th>Correo</th><th>Rol</th><th></th></tr></thead><tbody>${data.map(u=>`<tr data-u="${u.usuario_id}"><td>${esc(u.email)}</td><td><select data-rol>${Object.entries(ROLN).map(([k,v])=>`<option value="${k}"${k===u.rol?' selected':''}>${v}</option>`).join('')}</select></td><td>${u.usuario_id===ME.id?'<small>Tú</small>':'<button class="b s w" data-rm>Quitar</button>'}</td></tr>`).join('')}</tbody></table></div>
