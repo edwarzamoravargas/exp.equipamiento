@@ -400,8 +400,7 @@
   "brands": [
    "seca 336",
    "ADE M112600",
-   "KERN MBC 15K2DM",
-   "Charder MS3500"
+   "KERN MBC 15K2DM"
   ],
   "rows": [
    [
@@ -409,7 +408,6 @@
     "20 kg",
     "20 kg",
     "6 / 15 kg",
-    "s/d",
     "≥ 15 kg"
    ],
    [
@@ -417,7 +415,6 @@
     "5 g < 10 kg > 10 g",
     "5 g",
     "2 g / 5 g",
-    "s/d",
     "≤ 5 g hasta 10 kg"
    ],
    [
@@ -425,7 +422,6 @@
     "Plana, 595 × 255 mm",
     "600 × 280 mm",
     "600 × 280 mm",
-    "Bordes inclinados",
     "Bandeja lavable con bordes de seguridad"
    ],
    [
@@ -433,7 +429,6 @@
     "TARA, HOLD, apagado automático, lactancia",
     "Tara, memoria",
     "Tara, HOLD, promedio",
-    "s/d",
     "Tara, retención de peso (HOLD) y apagado automático"
    ],
    [
@@ -441,7 +436,6 @@
     "LCD retroiluminada",
     "LCD 30 mm",
     "LCD 25 mm",
-    "s/d",
     "Pantalla digital legible"
    ],
    [
@@ -449,7 +443,6 @@
     "6 pilas AA; adaptador opcional",
     "4 pilas AA; adaptador",
     "Pilas (hasta 20 h), adaptador 100–240 V",
-    "s/d",
     "Pilas y/o adaptador 220 V"
    ],
    [
@@ -457,7 +450,6 @@
     "Clase III, uso médico",
     "s/d",
     "Clase III, dispositivo médico",
-    "s/d",
     "Clase III (OIML R76) y registro sanitario"
    ],
    [
@@ -465,7 +457,6 @@
     "Opcional (seca 232 n / 234)",
     "s/d",
     "Opcional, 10–80 cm, 1 mm",
-    "s/d",
     "No exigido (es la D-326)"
    ]
   ],
@@ -630,5 +621,884 @@
    ]
   ],
   "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambios clave: capacidad de 14 pies³ exactos → mínimo 13 pies³; se acepta interior distinto al acero inoxidable; el «doble sensor» se reemplaza por sensor de control + registro independiente."
+ },
+ "D-125": {
+  "den": "ESTETOSCOPIO ADULTO PEDIÁTRICO",
+  "brands": [
+   "3M Littmann Classic III",
+   "Riester duplex 2.0",
+   "ADC Adscope 603"
+  ],
+  "rows": [
+   [
+    "Cabeza (campana)",
+    "Acero inoxidable, doble cara",
+    "Acero inoxidable o aluminio, doble cabeza",
+    "Acero inoxidable quirúrgico, diafragma y campana",
+    "Doble cara (diafragma y campana) de acero inoxidable"
+   ],
+   [
+    "Diafragma",
+    "Sintonizable, 4,3 y 3,4 cm",
+    "s/d",
+    "Campana 3,5 cm",
+    "Diafragma adulto ≥ 4 cm"
+   ],
+   [
+    "Longitud total",
+    "69 cm",
+    "74 cm",
+    "76 cm",
+    "≥ 65 cm (tubo ≥ 40 cm)"
+   ],
+   [
+    "Peso",
+    "150 g",
+    "151 g (cabeza de acero)",
+    "164 g",
+    "≤ 200 g"
+   ],
+   [
+    "Látex",
+    "Sin látex de caucho natural",
+    "Libre de látex",
+    "Sin látex de caucho natural",
+    "Libre de látex"
+   ],
+   [
+    "Repuestos",
+    "Olivas grandes y pequeñas",
+    "Membrana y olivas de repuesto",
+    "2 pares de olivas",
+    "Olivas y diafragma de repuesto"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la ficha base pedía olivas de «látex»; se cambian a olivas libres de látex."
+ },
+ "D-128": {
+  "den": "LINTERNA PARA EXAMEN CLÍNICO",
+  "brands": [
+   "Riester ri-pen",
+   "HEINE mini-c",
+   "Riester e-xam"
+  ],
+  "rows": [
+   [
+    "Iluminación",
+    "LED 3 V",
+    "LED HQ",
+    "LED 2,5 V",
+    "LED"
+   ],
+   [
+    "Alimentación",
+    "2 pilas AAA",
+    "Pilas AAA reemplazables",
+    "s/d",
+    "Pilas AAA o batería recargable"
+   ],
+   [
+    "Cuerpo",
+    "Aluminio desinfectable, clip",
+    "Compacta, clip",
+    "Con porta bajalenguas",
+    "Material desinfectable, con clip"
+   ],
+   [
+    "Extras",
+    "Pupilómetro 2–9 mm y regla",
+    "Apagado automático en el bolsillo; 20 000 ciclos",
+    "Porta bajalenguas",
+    "Pupilómetro deseable"
+   ],
+   [
+    "Seguridad fotobiológica",
+    "EN 62471",
+    "Probada",
+    "Validada",
+    "EN 62471 o equivalente"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: las 3 marcas usan pilas AAA; ya no se exige cargador ni batería recargable."
+ },
+ "D-129": {
+  "den": "MARTILLO DE REFLEJOS",
+  "brands": [
+   "Riester Taylor",
+   "ADC Taylor",
+   "Spirit CK-531"
+  ],
+  "rows": [
+   [
+    "Tipo",
+    "Taylor; también Trömner y Buck",
+    "Taylor",
+    "Taylor",
+    "Taylor o Trömner"
+   ],
+   [
+    "Cabezal",
+    "Goma triangular",
+    "Caucho sintético triangular",
+    "Goma dura",
+    "Goma o caucho sintético, sin látex"
+   ],
+   [
+    "Mango",
+    "Acero inoxidable",
+    "Cromado",
+    "Cromado, 22 cm",
+    "Metálico (inoxidable o cromado)"
+   ],
+   [
+    "Látex",
+    "s/d",
+    "Sin látex de caucho natural",
+    "s/d",
+    "Libre de látex"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la ficha base pedía «doble cara» (modelo Trömner) y mango de acero inoxidable; se aceptan Taylor o Trömner y mango cromado."
+ },
+ "D-131": {
+  "den": "PANTOSCOPIO",
+  "brands": [
+   "HEINE BETA 200 LED",
+   "Welch Allyn 3.5 V coaxial",
+   "Riester ri-scope L2",
+   "ADC Diagnostix 5410L"
+  ],
+  "rows": [
+   [
+    "Oftalmoscopio, rango de lentes",
+    "+1 a +10, 15, 20, 40 / −1 a −10, 15, 20, 25, 35 D",
+    "−25 a +40 D (28 lentes)",
+    "−35 a +40 D (29 lentes)",
+    "−35 a +40 D (29 lentes)",
+    "−25 a +40 D o más amplio"
+   ],
+   [
+    "Filtros",
+    "Sin reflejo corneal; óptica asférica",
+    "Libre de rojo y polarizado",
+    "s/d",
+    "24 combinaciones apertura/filtro",
+    "Filtro libre de rojo"
+   ],
+   [
+    "Otoscopio",
+    "Fibra óptica, insuflación neumática",
+    "Fibra óptica, 2,5x, insuflación, iluminador de garganta",
+    "3x, sistema neumático",
+    "Fibra óptica, 3x",
+    "Fibra óptica, ≥ 2,5x, puerto de insuflación"
+   ],
+   [
+    "Iluminación",
+    "LED HQ",
+    "LED (versiones SureColor)",
+    "LED o xenón",
+    "LED",
+    "LED"
+   ],
+   [
+    "Mango",
+    "Recargable BETA4 USB",
+    "Recargable de litio",
+    "Recargable de litio",
+    "s/d",
+    "Recargable, con cargador"
+   ],
+   [
+    "Protección",
+    "Diseño a prueba de polvo",
+    "Óptica sellada",
+    "s/d",
+    "s/d",
+    "Óptica protegida contra polvo"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: el rango de −10 a +40 D excluía poco; se pide −25 a +40 D o más amplio, que cumplen las 4 marcas."
+ },
+ "D-132": {
+  "den": "PANTOSCOPIO PEDIÁTRICO",
+  "brands": [
+   "HEINE BETA 200 LED",
+   "Welch Allyn 3.5 V coaxial",
+   "Riester ri-scope L2",
+   "ADC Diagnostix 5410L"
+  ],
+  "rows": [
+   [
+    "Oftalmoscopio, rango de lentes",
+    "+1 a +10, 15, 20, 40 / −1 a −10, 15, 20, 25, 35 D",
+    "−25 a +40 D (28 lentes)",
+    "−35 a +40 D (29 lentes)",
+    "−35 a +40 D (29 lentes)",
+    "−25 a +40 D o más amplio"
+   ],
+   [
+    "Filtros",
+    "Sin reflejo corneal; óptica asférica",
+    "Libre de rojo y polarizado",
+    "s/d",
+    "24 combinaciones apertura/filtro",
+    "Filtro libre de rojo"
+   ],
+   [
+    "Otoscopio",
+    "Fibra óptica, insuflación neumática",
+    "Fibra óptica, 2,5x, insuflación, iluminador de garganta",
+    "3x, sistema neumático",
+    "Fibra óptica, 3x",
+    "Fibra óptica, ≥ 2,5x, puerto de insuflación"
+   ],
+   [
+    "Iluminación",
+    "LED HQ",
+    "LED (versiones SureColor)",
+    "LED o xenón",
+    "LED",
+    "LED"
+   ],
+   [
+    "Mango",
+    "Recargable BETA4 USB",
+    "Recargable de litio",
+    "Recargable de litio",
+    "s/d",
+    "Recargable, con cargador"
+   ],
+   [
+    "Protección",
+    "Diseño a prueba de polvo",
+    "Óptica sellada",
+    "s/d",
+    "s/d",
+    "Óptica protegida contra polvo"
+   ],
+   [
+    "Espéculos pediátricos",
+    "AllSpec 2,5 mm (lactantes)",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Espéculos de 2,5 a 3 mm incluidos"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Es el mismo equipo que el D-131; lo pediátrico son los espéculos pequeños."
+ },
+ "D-133": {
+  "den": "TENSIÓMETRO ANEROIDE ADULTO",
+  "brands": [
+   "HEINE GAMMA G5",
+   "Welch Allyn DuraShock DS44",
+   "Riester ri-san"
+  ],
+  "rows": [
+   [
+    "Rango",
+    "0–300 mmHg",
+    "0–300 mmHg",
+    "0–300 mmHg",
+    "0–300 mmHg"
+   ],
+   [
+    "Exactitud",
+    "± 3 mmHg",
+    "± 3 mmHg",
+    "± 3 mmHg",
+    "± 3 mmHg"
+   ],
+   [
+    "Resistencia a golpes",
+    "A prueba de golpes",
+    "Resiste caída de 76 cm",
+    "s/d",
+    "Resistente a golpes"
+   ],
+   [
+    "Látex",
+    "Libre de látex",
+    "Libre de látex",
+    "s/d",
+    "Libre de látex"
+   ],
+   [
+    "Tipo",
+    "De mano",
+    "Integrado al brazalete",
+    "De gatillo, 1 tubo",
+    "De mano"
+   ],
+   [
+    "Validación",
+    "ESH-IP 2002",
+    "AAMI SP9",
+    "s/d",
+    "ISO 81060-1 o validación clínica"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: exactitud de ± 5 a ± 3 mmHg (las 3 marcas lo cumplen)."
+ },
+ "D-136": {
+  "den": "TENSIÓMETRO ANEROIDE RODABLE PEDIÁTRICO-NEONATAL",
+  "brands": [
+   "Welch Allyn (Hillrom) Tycos 767 Mobile",
+   "Riester big ben round, modelo de pie",
+   "HEINE GAMMA XXL LF-S",
+   "ADC Diagnostix 752M"
+  ],
+  "rows": [
+   [
+    "Rango",
+    "0 a 300 mmHg",
+    "0 a 300 mmHg",
+    "0 a 300 mmHg",
+    "0 a 300 mmHg",
+    "0 a 300 mmHg"
+   ],
+   [
+    "Exactitud",
+    "± 3 mmHg",
+    "± 3 mmHg (± 2 mmHg estándar interno)",
+    "± 3 mmHg",
+    "± 3 mmHg (10–40 °C)",
+    "± 3 mmHg"
+   ],
+   [
+    "Carátula",
+    "15,9 cm (6,25\")",
+    "Ø 147 mm",
+    "Escala sobredimensionada (s/d)",
+    "15,2 cm (6\")",
+    "≥ 14 cm"
+   ],
+   [
+    "Base",
+    "5 patas con ruedas",
+    "Base móvil con 5 ruedas",
+    "Soporte rodable regulable",
+    "5 ruedas, 2 con freno",
+    "5 ruedas; freno deseable"
+   ],
+   [
+    "Altura",
+    "s/d",
+    "70–120 cm o 90–140 cm según modelo",
+    "Regulable (s/d)",
+    "86–122 cm",
+    "Regulable"
+   ],
+   [
+    "Canastilla",
+    "Incluida",
+    "Accesorio aparte",
+    "Portabrazalete (s/d)",
+    "Incluida",
+    "Incluida en el suministro"
+   ],
+   [
+    "Látex",
+    "Libre de látex",
+    "s/d (tubo espiral de látex como accesorio)",
+    "Libre de látex",
+    "Versión libre de látex",
+    "Deseable"
+   ],
+   [
+    "Brazalete pediátrico",
+    "s/d",
+    "Disponible (s/d)",
+    "s/d",
+    "s/d",
+    "Pediátrico y neonatal, 2 de cada uno"
+   ],
+   [
+    "Brazalete neonatal",
+    "s/d",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Tamaños neonatales 1 a 4 o equivalentes"
+   ],
+   [
+    "Normativa",
+    "s/d",
+    "Validación BIHS",
+    "s/d",
+    "ISO 81060-1",
+    "ISO 81060-1"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Mismos equipos que el D-135; cambian los brazaletes."
+ },
+ "D-140": {
+  "den": "EQUIPO DE OXIGENOTERAPIA RODABLE",
+  "brands": [
+   "MTH Medical Profi Duo",
+   "Drive Medical 13001SV-2"
+  ],
+  "rows": [
+   [
+    "Cilindros",
+    "2 de 10 L",
+    "2, tamaño D o E",
+    "2 cilindros de oxígeno medicinal"
+   ],
+   [
+    "Estructura",
+    "Acero inoxidable, sujeción con correas",
+    "Ligera, acabado plateado",
+    "Metálica resistente a la corrosión, con sujeción"
+   ],
+   [
+    "Ruedas",
+    "4 dobles, 2 con freno, conductivas",
+    "Ruedas grandes compuestas",
+    "≥ 4 ruedas, 2 con freno"
+   ],
+   [
+    "Manija",
+    "s/d",
+    "Regulable",
+    "Manija de traslado"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Solo se encontraron 2 marcas de carro con datos. Los cilindros de 6 m³ de la ficha base son más grandes que los tamaños D/E; verificar el carro según el cilindro que se compre."
+ },
+ "D-145": {
+  "den": "SET DE RIÑONERAS DE ACERO QUIRÚRGICO",
+  "brands": [
+   "Polar Ware",
+   "Spectrum Surgical",
+   "Aesculap"
+  ],
+  "rows": [
+   [
+    "Material",
+    "Acero inoxidable 18/8",
+    "Acero inoxidable",
+    "Acero inoxidable",
+    "Acero inoxidable AISI 304 (18/8)"
+   ],
+   [
+    "Capacidades",
+    "10 y 26 oz",
+    "10 oz y 50 oz",
+    "s/d",
+    "10, 12 y 26 oz aprox."
+   ],
+   [
+    "Diseño",
+    "Sin uniones, bordes curvos",
+    "s/d",
+    "s/d",
+    "Sin uniones, bordes redondeados"
+   ],
+   [
+    "Esterilización",
+    "Autoclavable",
+    "s/d",
+    "Buena resistencia química",
+    "Autoclave a 134 °C"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la ficha base exigía AISI 420 / ISO 7153-1 (normas de instrumental cortante); las riñoneras se fabrican en acero 18/8 (AISI 304)."
+ },
+ "D-146": {
+  "den": "SET DE TAMBORES DE ACERO QUIRÚRGICO",
+  "brands": [
+   "Raypa TBE",
+   "Titanox A1-012",
+   "Steritrays"
+  ],
+  "rows": [
+   [
+    "Material",
+    "Acero inoxidable",
+    "Acero inoxidable",
+    "s/d",
+    "Acero inoxidable austenítico (AISI 304)"
+   ],
+   [
+    "Ventilación",
+    "Para autoclave",
+    "Bandas corredizas",
+    "s/d",
+    "Perforaciones laterales con banda corrediza"
+   ],
+   [
+    "Tamaños (Ø × alto)",
+    "240 × 165 mm; 340 × 240 mm",
+    "s/d",
+    "150 × 150; 240 × 240; 290 × 150 mm…",
+    "≈ 15 × 15, 25 × 25 y 35 × 30 cm"
+   ],
+   [
+    "Cierre",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Tapa con cierre y asas"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambios clave: la ficha base tenía un error («35 cm (13.8mm)»); además el contenedor de aluminio no es necesario porque el tambor ya es el contenedor de esterilización."
+ },
+ "D-148": {
+  "den": "NEGATOSCOPIO DE 2 CAMPOS",
+  "brands": [
+   "Rego X-ray",
+   "Dixion X-View",
+   "JUDcare CFV",
+   "Micare DQ"
+  ],
+  "rows": [
+   [
+    "Luminancia",
+    "6000 cd/m²",
+    "Hasta 4000 cd/m²",
+    "> 4500 cd/m²",
+    "0–4500 cd/m²",
+    "≥ 4000 cd/m²"
+   ],
+   [
+    "Vida del LED",
+    "50 000 h",
+    "100 000 h",
+    "> 100 000 h",
+    "~100 000 h",
+    "≥ 50 000 h"
+   ],
+   [
+    "Uniformidad",
+    "s/d",
+    "s/d",
+    "> 98 %",
+    "s/d",
+    "≥ 90 %"
+   ],
+   [
+    "Regulación de brillo",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Regulación continua (PWM)",
+    "Regulable"
+   ],
+   [
+    "Temperatura de color",
+    "s/d",
+    "s/d",
+    "s/d",
+    "4000–5000 K",
+    "4000–6500 K"
+   ],
+   [
+    "Alimentación",
+    "s/d",
+    "s/d",
+    "100–240 V, 50/60 Hz",
+    "s/d",
+    "220 V, 60 Hz"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. La ficha base no tenía este código; se propone desde estas 4 marcas. Cada campo debe aceptar placas de 35 × 43 cm."
+ },
+ "D-199": {
+  "den": "FLUJÓMETRO CON HUMIDIFICADOR PARA RED DE OXÍGENO",
+  "brands": [
+   "Precision Medical 1MFA1004",
+   "Ohio Medical 0-15 L/min",
+   "GCE Mediwet (humidificador)",
+   "Üzümcü 1272"
+  ],
+  "rows": [
+   [
+    "Rango",
+    "0–15 L/min",
+    "1–15 L/min; flush ≥ 50 L/min",
+    "—",
+    "s/d",
+    "0–15 L/min"
+   ],
+   [
+    "Conexión",
+    "DISS macho",
+    "DISS",
+    "Entrada 9/16\" UNF",
+    "s/d",
+    "DISS a la toma de oxígeno"
+   ],
+   [
+    "Cuerpo",
+    "s/d",
+    "Latón sólido, compensado por presión",
+    "—",
+    "s/d",
+    "Metálico, compensado por presión"
+   ],
+   [
+    "Humidificador",
+    "—",
+    "Opcional (frasco reutilizable)",
+    "200 mL, policarbonato o polisulfona",
+    "150 o 200 mL",
+    "≥ 150 mL, con marcas mín. y máx."
+   ],
+   [
+    "Esterilización",
+    "—",
+    "s/d",
+    "Autoclave 121 °C (PC) o 134 °C (PSU)",
+    "Autoclave 134 °C",
+    "Autoclavable"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Flujómetro y humidificador suelen venir de fabricantes distintos."
+ },
+ "D-202": {
+  "den": "UNIDAD DE ASPIRACIÓN PARA RED DE VACÍO",
+  "brands": [
+   "Precision Medical serie PM3000"
+  ],
+  "rows": [
+   [
+    "Rango",
+    "0–200 o 0–300 mmHg (alto flujo)",
+    "0–200 mmHg como mínimo"
+   ],
+   [
+    "Modos",
+    "Continuo o continuo/intermitente",
+    "Continuo; intermitente deseable"
+   ],
+   [
+    "Conexión",
+    "DISS, Ohmeda, Chemetron, etc.",
+    "DISS a la toma de vacío"
+   ],
+   [
+    "Manómetro",
+    "Analógico o digital/analógico",
+    "Vacuómetro graduado en mmHg"
+   ],
+   [
+    "Diseño",
+    "Modular, fácil reparación",
+    "No se exige"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Solo se encontró una marca con datos publicados. La ficha base pedía 0–250 mmHg o más; se ajusta a 0–200 mmHg mínimo, el rango estándar de las unidades de pared."
+ },
+ "D-226": {
+  "den": "TOMA MURAL (O, V, 3 TOMACORRIENTES DOBLES, RACK Y BRAZO PARA MONITOR)",
+  "brands": [
+   "Tedisel N270",
+   "Sostel Main Gas",
+   "Modul Technik IV 1054",
+   "Silbermann 2000"
+  ],
+  "rows": [
+   [
+    "Cuerpo",
+    "Perfil de aluminio de 3 compartimentos",
+    "3 perfiles de aluminio extruido",
+    "1 a 4 canales",
+    "s/d",
+    "Aluminio extruido con canales separados"
+   ],
+   [
+    "Separación gases/eléctrico",
+    "Sí",
+    "Sí (perfil mecánicamente separado)",
+    "s/d",
+    "s/d",
+    "Separación física gases / electricidad"
+   ],
+   [
+    "Gases",
+    "Cualquier norma de tomas",
+    "Hasta 4 tomas",
+    "O₂ 5 bar, vacío −0,8 bar",
+    "Hasta 4 (2 O₂, aire, vacío)",
+    "1 O₂ y 1 vacío DISS con doble check"
+   ],
+   [
+    "Riel",
+    "Previsto arriba y abajo",
+    "s/d",
+    "Arriba y abajo, inox o aluminio",
+    "s/d",
+    "Riel inox o aluminio para accesorios"
+   ],
+   [
+    "Eléctrico",
+    "s/d",
+    "Tomas eléctricas y datos",
+    "230–240 V, IP20",
+    "s/d",
+    "3 tomas dobles y 2 de datos Cat 6A"
+   ],
+   [
+    "Iluminación",
+    "Directa e indirecta",
+    "LED directa/indirecta, IP40",
+    "Opcional",
+    "Directa e indirecta",
+    "Opcional"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes."
+ },
+ "D-326": {
+  "den": "BALANZA DIGITAL CON TALLÍMETRO NEONATAL",
+  "brands": [
+   "seca 336 + 232 n/234",
+   "ADE M118600-01",
+   "KERN MBC 15K2DM + MBC-A01"
+  ],
+  "rows": [
+   [
+    "Capacidad",
+    "20 kg",
+    "20 kg",
+    "6 / 15 kg",
+    "≥ 14 kg"
+   ],
+   [
+    "División",
+    "5 g < 10 kg > 10 g",
+    "5 g",
+    "2 g / 5 g",
+    "≤ 5 g"
+   ],
+   [
+    "Tallímetro",
+    "Opcional seca 232 n o digital 234",
+    "Integrado digital, hasta 80 cm cada 2 mm",
+    "10–80 cm, cada 1 mm",
+    "Hasta ≥ 80 cm, división ≤ 2 mm"
+   ],
+   [
+    "Alimentación",
+    "6 pilas AA; adaptador opcional",
+    "Red y 4 pilas AA",
+    "Pilas (20 h) o adaptador",
+    "Pilas y/o adaptador 220 V"
+   ],
+   [
+    "Aprobación",
+    "Clase III",
+    "s/d",
+    "Clase III, dispositivo médico",
+    "Clase III (OIML R76)"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: el tallímetro de 0–50 cm es corto; las 3 marcas miden hasta 80 cm."
+ },
+ "D-334": {
+  "den": "PULSIOXÍMETRO PORTÁTIL",
+  "brands": [
+   "Nonin 7500",
+   "Edan H100B"
+  ],
+  "rows": [
+   [
+    "Formato",
+    "Sobremesa portátil",
+    "De mano",
+    "Portátil de sobremesa o de mano"
+   ],
+   [
+    "SpO₂",
+    "0–100 %, ± 2 %",
+    "s/d",
+    "0–100 %, ± 2 % (70–100 %)"
+   ],
+   [
+    "Batería",
+    "NiMH, ≥ 16 h; recarga 4 h",
+    "Recargable hasta 30 h",
+    "Recargable, ≥ 2 h"
+   ],
+   [
+    "Memoria",
+    "≥ 70 h",
+    "300 h, 100 pacientes",
+    "Almacenamiento de tendencias"
+   ],
+   [
+    "Pantalla",
+    "LED con barra de pulso",
+    "LCD con pletismografía",
+    "Valores y onda o barra de pulso"
+   ],
+   [
+    "Pacientes",
+    "Neonato a adulto",
+    "s/d",
+    "Adulto y pediátrico"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la descripción de la ficha base estaba mal copiada (hablaba de medir lentes); se corrige. Solo se encontraron 2 marcas con datos."
+ },
+ "D-349": {
+  "den": "ESTETOSCOPIO FETOSCOPIO (PINARD)",
+  "brands": [
+   "Riester pinard",
+   "Valuemed SN-10"
+  ],
+  "rows": [
+   [
+    "Material",
+    "Aluminio pulido o plástico",
+    "Metal fundido",
+    "Aluminio o plástico resistente"
+   ],
+   [
+    "Peso",
+    "103–120 g",
+    "130 g",
+    "≤ 200 g"
+   ],
+   [
+    "Longitud",
+    "s/d",
+    "17 cm",
+    "14–18 cm"
+   ],
+   [
+    "Accesorios",
+    "—",
+    "Estuche",
+    "Estuche"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la ficha base pedía diafragmas y olivas, que un Pinard no tiene (es monoaural); se retiran."
+ },
+ "D-54": {
+  "den": "AMNIOSCOPIO",
+  "brands": [
+   "Rocket Medical FBS"
+  ],
+  "rows": [
+   [
+    "Tamaños",
+    "Standard 142 × 33 mm; Plus 200 × 33 mm; Early 200 × 23 mm",
+    "Al menos 2 tamaños"
+   ],
+   [
+    "Obturador",
+    "Sí (Standard y Plus)",
+    "Incluido"
+   ],
+   [
+    "Iluminación",
+    "Fuente Amnilume desechable",
+    "Fuente de luz compatible"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Solo se encontró una marca con datos publicados. La ficha base no tenía este código."
  }
 }
