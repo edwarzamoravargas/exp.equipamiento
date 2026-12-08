@@ -512,12 +512,13 @@ async function openP(p){P=p;seedRules();P.extra=P.extra||[];P.ov=P.ov||{};P.sel=
 $('#bProy').onclick=async()=>{dlg('<h2>Proyectos</h2><p class="mu">Cargando…</p>');let A=[];try{A=await listP()}catch(e){}
  A.sort((a,b)=>b.upd-a.upd);
  dlg(`<h2>Proyectos</h2><div class="bar"><select id="nn">${Object.entries(NORMAS).map(([k,v])=>`<option value="${k}">${v.t.split('-')[0]} · ${v.s}</option>`).join('')}</select>${RO?'':'<button class="b p" id="bNew">Nuevo proyecto</button>'}</div>
- <div class="pl">${A.map(p=>`<div class="it" data-id="${esc(p.id)}"><div><b>${esc(p.nombre||'Sin nombre')}</b><br><small>${esc(NORMAS[p.norma]?.t||'')} · ${esc(p.cat||'')} · ${Object.keys(p.sel||{}).length} ambientes</small></div><button class="b s" data-o>Abrir</button>${RO?'':'<button class="b s" data-d>Duplicar</button>'}${CL&&ROL!=='admin'?'':'<button class="b s w" data-r>Eliminar</button>'}</div>`).join('')||'<p class="mu">No hay proyectos guardados.</p>'}</div>
+ <div class="pl">${A.map(p=>`<div class="it" data-id="${esc(p.id)}"><div><b>${esc(p.nombre||'Sin nombre')}</b><br><small>${esc(NORMAS[p.norma]?.t||'')} · ${esc(p.cat||'')} · ${Object.keys(p.sel||{}).length} ambientes</small></div><button class="b s" data-o>Abrir</button>${CL?'<button class="b s" data-v>Versiones</button>':''}${RO?'':'<button class="b s" data-d>Duplicar</button>'}${CL&&ROL!=='admin'?'':'<button class="b s w" data-r>Eliminar</button>'}</div>`).join('')||'<p class="mu">No hay proyectos guardados.</p>'}</div>
  <label class="f">Importar respaldo (.json)<input type="file" id="fimp" accept=".json,application/json"></label><div id="pmsg"></div>
  <p class="note">${CL?'Proyectos de '+esc(ENTN)+' guardados en la nube. Los ven todos los usuarios de la entidad'+(RO?'; tu rol es de solo lectura.':'.'):db&&uid?'Tus proyectos y tu biblioteca de precios y fichas se guardan en tu cuenta y solo tú los ves.':'Tus proyectos y tu biblioteca se guardan en este navegador. Para llevarlos a otra computadora, usa Exportar → Respaldo del proyecto e impórtalo allí.'}</p><button class="b" data-x>Cerrar</button>`);
  $('#bNew')&&($('#bNew').onclick=async()=>{const p=newP($('#nn').value);await putDoc('p_'+p.id,p);closeD();location.hash='#proyecto';openP(p)});
  $('#dbx .pl').addEventListener('click',async e=>{const it=e.target.closest('[data-id]');if(!it)return;const id=it.dataset.id,p=A.find(x=>x.id===id);
   if('o' in e.target.dataset){closeD();openP(JSON.parse(JSON.stringify(p)))}
+  if('v' in e.target.dataset){verDlg(id,p.nombre);return}
   if('d' in e.target.dataset){const c=JSON.parse(JSON.stringify(p));c.id=Date.now().toString(36);c.nombre+=' (copia)';c.upd=Date.now();await putDoc('p_'+c.id,c);closeD();openP(c)}
   if('r' in e.target.dataset){if(e.target.dataset.sure){await delDoc('p_'+id);it.remove();if(P&&P.id===id){const p=newP('NTS113');await putDoc('p_'+p.id,p);openP(p)}}else{e.target.dataset.sure=1;e.target.textContent='¿Eliminar? Confirmar'}}});
  $('#fimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());const p=o.proyecto||o;if(p.t!=='proj'||!NORMAS[p.norma])throw 0;p.id=Date.now().toString(36);p.upd=Date.now();
@@ -687,25 +688,69 @@ async function cloudLogin(){sb=supabase.createClient(CFG.url,CFG.key,{auth:{pers
  if(error){authUI(`<h1>Sin conexión</h1><p class="anote">No se pudo leer tu entidad: ${esc(error.message)}</p><button class="b" id="lout">Cerrar sesión</button>`);$('#lout').onclick=()=>sb.auth.signOut().then(()=>location.reload());return new Promise(()=>{})}
  MEMB=(mm||[]).map(m=>({id:m.entidad_id,nombre:m.entidades?m.entidades.nombre:'Entidad',rol:m.rol}));
  if(!MEMB.length){authUI(`<h1>Cuenta sin entidad</h1><p class="anote">Tu usuario (${esc(ME.email)}) aún no está asignado a ninguna entidad. Pide al administrador de tu entidad que te agregue.</p><button class="b" id="lout">Cerrar sesión</button>`);$('#lout').onclick=()=>sb.auth.signOut().then(()=>location.reload());return new Promise(()=>{})}
+ await privGate();
+ let need=MEMB.some(x=>x.rol==='admin');try{const{data}=await sb.rpc('es_admin_plataforma');PADM=!!data;need=need||PADM}catch(e){}
+ await mfaGate(need);
  let m=MEMB.find(x=>x.id===LS.get('ent'));
  if(!m&&MEMB.length>1)m=await new Promise(ok=>{authUI(`<h1>Elige la entidad</h1><div class="pl">${MEMB.map((x,i)=>`<div class="it"><div><b>${esc(x.nombre)}</b><br><small>${ROLN[x.rol]}</small></div><button class="b s p" data-i="${i}">Entrar</button></div>`).join('')}</div>`);$('#auth').onclick=e=>{const i=e.target.dataset.i;if(i!=null)ok(MEMB[+i])}});
  m=m||MEMB[0];ENT=m.id;ENTN=m.nombre;ROL=m.rol;RO=ROL==='revisor';LS.set('ent',ENT);CL=true;{const au=$('#auth');if(au)au.hidden=true}document.body.classList.toggle('ro',RO);
  evento('inicio_sesion');idle();userBtn();DEMO=/^DEMO\b/i.test(ENTN);
- try{const{data}=await sb.rpc('es_admin_plataforma');PADM=!!data}catch(e){}
  if(DEMO){const d=document.createElement('div');d.className='demo-rib';d.textContent='Entorno de demostración · datos ficticios';document.body.appendChild(d);document.body.classList.add('demo')}}
+const PRIV_V='2026-12';
+const salir=()=>sb.auth.signOut().then(()=>location.reload());
+async function privGate(){let v=null;try{const{data}=await sb.rpc('mi_privacidad');v=data}catch(e){return}if(v===PRIV_V)return;
+ await new Promise(ok=>{authUI(`<h1>Privacidad de tus datos</h1><div class="anote" style="text-align:left">
+ <p>Para darte acceso, la plataforma trata estos datos personales: tu <b>correo</b>, tu <b>nombre</b>, la <b>entidad y rol</b> que te asignaron, y el <b>registro de tus acciones</b> (inicios de sesión, cambios y exportaciones).</p>
+ <p>Se usan solo para identificarte, controlar el acceso, proteger los proyectos y mantener la bitácora de auditoría. No se venden ni se usan con fines publicitarios. Se alojan en servicios en la nube (Supabase y Vercel) fuera del Perú.</p>
+ <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) conforme a la Ley N.° 29733 y su Reglamento (D.S. N.° 016-2024-JUS).</p>
+ <p><a href="privacidad.html" target="_blank" rel="noopener">Leer la política de privacidad completa</a></p></div>
+ <label class="ck" style="margin:10px 0"><input type="checkbox" id="pvOk"><span>He leído la política de privacidad y autorizo el tratamiento de mis datos para estos fines.</span></label>
+ <div id="amsg" class="amsg"></div><button class="b p" id="pvGo">Continuar</button><button class="lnk" id="pvNo">No acepto, cerrar sesión</button>`);
+  $('#pvNo').onclick=salir;
+  $('#pvGo').onclick=async()=>{if(!$('#pvOk').checked){amsg('Marca la casilla para continuar.');return}const{error}=await sb.rpc('aceptar_privacidad',{v:PRIV_V});if(error){amsg('No se pudo registrar: '+error.message);return}ok()}})}
+async function mfaFactores(){const{data}=await sb.auth.mfa.listFactors();return((data&&data.all)||[]).filter(f=>f.factor_type==='totp')}
+async function mfaGate(need){const{data:a}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(a&&a.currentLevel==='aal2')return;
+ const ok=(await mfaFactores()).filter(f=>f.status==='verified');
+ if(ok.length)return mfaVerify(ok[0].id);
+ if(need)return mfaEnroll(true)}
+function mfaVerify(fid){return new Promise(ok=>{authUI(`<h1>Verificación en dos pasos</h1><p class="anote">Escribe el código de 6 dígitos de tu aplicación de autenticación (Google Authenticator, Microsoft Authenticator u otra).</p><form id="fmfa"><label class="f">Código<input id="mfc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><div id="amsg" class="amsg"></div><button class="b p" type="submit">Verificar</button></form><button class="lnk" id="mfOut">Cerrar sesión</button>`);
+ $('#mfOut').onclick=salir;
+ $('#fmfa').onsubmit=async e=>{e.preventDefault();amsg('Verificando…',1);const{error}=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:$('#mfc').value.trim()});
+  if(error){amsg('Código incorrecto o vencido. Inténtalo otra vez.');$('#mfc').value='';return}evento('mfa_verificado');ok()}})}
+async function mfaEnroll(forced){for(const f of await mfaFactores())if(f.status!=='verified')await sb.auth.mfa.unenroll({factorId:f.id});
+ const{data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Expediente '+new Date().toISOString().slice(0,16)});
+ if(error){authUI(`<h1>Verificación en dos pasos</h1><p class="anote">No se pudo iniciar la configuración: ${esc(error.message)}</p><button class="b" id="mfOut">Cerrar sesión</button>`);$('#mfOut').onclick=salir;return new Promise(()=>{})}
+ const sec=data.totp.secret;let qr=data.totp.qr_code||'';if(/^data:image\/svg\+xml/.test(qr)){let x=qr.slice(qr.indexOf(',')+1);if(/;base64,/.test(qr.slice(0,qr.indexOf(',')+1)))x=atob(x);else{try{x=decodeURIComponent(x)}catch(e){}}qr=URL.createObjectURL(new Blob([x],{type:'image/svg+xml'}))}
+ return new Promise(ok=>{authUI(`<h1>Activa la verificación en dos pasos</h1><p class="anote">${forced?'Tu rol de administrador la exige. ':''}1) Instala una aplicación de autenticación en tu celular (Google Authenticator, Microsoft Authenticator u otra). 2) Escanea este código QR. 3) Escribe el código de 6 dígitos que aparece.</p>
+ <div style="text-align:center;margin:8px 0"><img src="${esc(qr)}" alt="Código QR para la aplicación de autenticación" width="180" height="180" style="background:#fff;padding:6px;border-radius:8px"></div>
+ <p class="anote">¿No puedes escanear? Ingresa esta clave manualmente: <code style="user-select:all;word-break:break-all">${esc(sec)}</code></p>
+ <form id="fmfa"><label class="f">Código de 6 dígitos<input id="mfc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><div id="amsg" class="amsg"></div><button class="b p" type="submit">Activar</button></form>${forced?'<button class="lnk" id="mfOut">Cerrar sesión</button>':'<button class="lnk" id="mfNo">Ahora no</button>'}`);
+  $('#mfOut')&&($('#mfOut').onclick=salir);$('#mfNo')&&($('#mfNo').onclick=async()=>{await sb.auth.mfa.unenroll({factorId:data.id});{const au=$('#auth');if(au)au.hidden=true}ok(false)});
+  $('#fmfa').onsubmit=async e=>{e.preventDefault();amsg('Verificando…',1);const{error}=await sb.auth.mfa.challengeAndVerify({factorId:data.id,code:$('#mfc').value.trim()});
+   if(error){amsg('Código incorrecto. Revisa la hora del celular y vuelve a intentarlo.');$('#mfc').value='';return}evento('mfa_activado');ok(true)}})}
+async function verDlg(id,nom){dlg('<h2>Versiones</h2><p class="mu">Cargando…</p>');const{data,error}=await sb.rpc('versiones_de',{pid:id});
+ if(error){dlg(`<h2>Versiones</h2><p>${esc(error.message)}</p><button class="b" data-x>Cerrar</button>`);return}
+ const f=t=>new Date(t).toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'});
+ dlg(`<h2>Versiones de «${esc(nom||'proyecto')}»</h2><p class="note">Se guardan las últimas 50 versiones. Al restaurar una, la versión actual también queda en el historial, así que el cambio se puede deshacer.</p>
+ <div class="scroll"><table><thead><tr><th>Versión</th><th>Guardada</th><th>Por</th><th></th></tr></thead><tbody>${data.map(v=>`<tr><td>${v.version}</td><td>${f(v.guardado_en)}</td><td>${esc(v.email||'—')}</td><td>${RO?'':`<button class="b s" data-rv="${v.version}">Restaurar</button>`}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Aún no hay versiones anteriores.</td></tr>'}</tbody></table></div>
+ <div id="vmsg"></div><div class="bar" style="margin-top:10px"><button class="b" data-x>Cerrar</button></div>`);
+ $('#dbx').onclick=async e=>{const b=e.target.closest('[data-rv]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Restaurar v'+b.dataset.rv+'?';return}
+  b.disabled=true;const{error}=await sb.rpc('restaurar_version',{pid:id,ver:+b.dataset.rv});if(error){$('#vmsg').innerHTML='<div class="msg">'+esc(error.message)+'</div>';b.disabled=false;return}
+  const p=await cGet('p_'+id);closeD();if(p)openP(p)}}
 function idle(){let t=Date.now();const up=()=>{t=Date.now()};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,up,{passive:true}));
  setInterval(async()=>{if(Date.now()-t>30*60e3){await sb.auth.signOut();sessionStorage.setItem('eqx_idle','1');location.reload()}},30e3)}
 function userBtn(){const b=document.createElement('button');b.className='b s';b.id='bUser';b.title='Mi cuenta';b.setAttribute('aria-label','Mi cuenta');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
  $('.hd .acts').insertBefore(b,$('#bProy'));b.onclick=cuentaDlg;$('#sbfoot').textContent=ENTN+' · '+ROLN[ROL]}
 function cuentaDlg(){dlg(`<h2>Mi cuenta</h2><div class="pl"><div class="it"><div><b>${esc(ME.email)}</b><br><small>${esc(ENTN)} · ${ROLN[ROL]}${RO?' (solo lectura)':''}</small></div></div></div>
- <div class="bar" style="margin-top:12px">${PADM&&DEMO?'<button class="b s" id="cDemo">Restablecer demo</button>':''}${ROL==='admin'?'<button class="b s p" id="cUsr">Usuarios de la entidad</button><button class="b s" id="cAud">Bitácora</button>':''}${MEMB.length>1?'<button class="b s" id="cEnt">Cambiar de entidad</button>':''}<button class="b s" id="cPw">Cambiar contraseña</button><button class="b s w" id="cOut">Cerrar sesión</button><button class="b s" data-x>Cerrar</button></div><div id="cmsg"></div>`);
+ <div class="bar" style="margin-top:12px">${PADM&&DEMO?'<button class="b s" id="cDemo">Restablecer demo</button>':''}${ROL==='admin'?'<button class="b s p" id="cUsr">Usuarios de la entidad</button><button class="b s" id="cAud">Bitácora</button>':''}${MEMB.length>1?'<button class="b s" id="cEnt">Cambiar de entidad</button>':''}<button class="b s" id="cMfa" hidden>Activar verificación en dos pasos</button><a class="b s" href="privacidad.html" target="_blank" rel="noopener">Privacidad</a><button class="b s" id="cPw">Cambiar contraseña</button><button class="b s w" id="cOut">Cerrar sesión</button><button class="b s" data-x>Cerrar</button></div><div id="cmsg"></div>`);
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
  on('cOut',async()=>{evento('cierre_sesion');await sb.auth.signOut();LS.del('ent');location.reload()});
  on('cEnt',()=>{LS.del('ent');LS.del('last');location.reload()});
  on('cPw',async()=>{closeD();await pwForm('Cambiar contraseña');{const au=$('#auth');if(au)au.hidden=true}});
  on('cDemo',async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Restablecer? Se borran los cambios de la demo';return}
   const{error}=await sb.rpc('restablecer_demo');if(error){$('#cmsg').innerHTML='<div class="msg">'+esc(error.message)+'</div>';return}LS.del('last');location.reload()});
- on('cUsr',usuariosDlg);on('cAud',audDlg)}
+ on('cUsr',usuariosDlg);on('cAud',audDlg);
+ mfaFactores().then(fs=>{const v=fs.some(f=>f.status==='verified'),b=$('#cMfa');if(!b)return;const it=$('#dbx .pl .it small');if(it)it.insertAdjacentHTML('beforeend',' · Verificación en dos pasos: '+(v?'<b>activa</b>':'inactiva'));if(!v){b.hidden=false;b.onclick=async()=>{closeD();await mfaEnroll(false);const au=$('#auth');if(au)au.hidden=true}}}).catch(()=>{})}
 async function usuariosDlg(){dlg('<h2>Usuarios de la entidad</h2><p class="mu">Cargando…</p>');const{data,error}=await sb.rpc('miembros_de',{ent:ENT});if(error){dlg(`<h2>Usuarios</h2><p>${esc(error.message)}</p><button class="b" data-x>Cerrar</button>`);return}
  dlg(`<h2>Usuarios de ${esc(ENTN)}</h2><div class="scroll"><table><thead><tr><th>Correo</th><th>Rol</th><th></th></tr></thead><tbody>${data.map(u=>`<tr data-u="${u.usuario_id}"><td>${esc(u.email)}</td><td><select data-rol>${Object.entries(ROLN).map(([k,v])=>`<option value="${k}"${k===u.rol?' selected':''}>${v}</option>`).join('')}</select></td><td>${u.usuario_id===ME.id?'<small>Tú</small>':'<button class="b s w" data-rm>Quitar</button>'}</td></tr>`).join('')}</tbody></table></div>
  <h3>Agregar usuario</h3><div class="g2"><label class="f">Correo<input type="email" id="nuEm"></label><label class="f">Rol<select id="nuRol"><option value="especialista">Especialista</option><option value="revisor">Revisor</option><option value="admin">Administrador</option></select></label></div>

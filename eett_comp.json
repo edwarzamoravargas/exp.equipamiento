@@ -1,1 +1,634 @@
-{"D-15": {"den": "MONITOR FETAL", "brands": ["Edan F3", "Philips Avalon FM20", "Bistos BT-350L", "Huntleigh Sonicaid Team3"], "rows": [["Pantalla", "5,6\" color TFT plegable", "6,5\" color (táctil opcional)", "7\" color TFT", "8,4\" color táctil", "≥ 5,5\" a color"], ["Monitoreo gemelar", "Sí, con verificación de superposición de señales", "Sí, verificación cruzada de canales (Smart Pulse)", "Sí, verificación cruzada de canales", "Sí (único, gemelar o triple)", "Gemelar con verificación cruzada de canales"], ["Rango de FCF", "50–240 lpm (serie F)", "50–240 lpm", "30–240 lpm", "s/d", "50–240 lpm o más amplio"], ["Contracciones (TOCO)", "Externo 0–100", "Externo", "Externo", "Externo", "TOCO externo 0–100"], ["Movimiento fetal", "Automático y marcador manual", "Perfil de movimiento fetal", "Registro de movimiento fetal", "Automático y marcador manual", "Detección automática y marcador manual"], ["Registrador", "s/d", "Registrador térmico integrado", "Térmico, papel plegado en Z", "Impresora integrada de 150 mm", "Registrador térmico integrado"], ["Almacenamiento / análisis", "Datos a PC (software Insight), USB", "s/d", "Hasta 150 pacientes; análisis CTG", "Análisis Dawes-Redman (opcional)", "Almacenamiento y revisión de trazos; exportación a PC"], ["Batería", "Li-ion recargable", "Opcional, hasta 4 h", "Opcional", "Opcional, hasta 4 h", "Batería recargable (deseable)"], ["Conectividad", "PC y central de monitoreo", "Serial, LAN", "USB, PC", "RS232, USB (x2), inalámbrico", "Conexión a PC o central (USB, LAN o serial)"], ["Alimentación", "100–240 V CA", "s/d", "100–240 V CA (adaptador)", "85–264 V, 50/60 Hz", "220 V, 60 Hz"]], "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes."}, "D-16": {"den": "MONITOR FETAL GEMELAR", "brands": ["Edan F3", "Philips Avalon FM20", "Bistos BT-350L", "Huntleigh Sonicaid Team3"], "rows": [["Monitoreo gemelar", "Sí, con verificación de superposición de señales", "Sí, verificación cruzada de canales (Smart Pulse)", "Sí, verificación cruzada de canales", "Sí (único, gemelar o triple)", "Gemelar con verificación cruzada de canales"], ["Transductores de ultrasonido", "2 (gemelar)", "2 (gemelar)", "2 (twin probe)", "1 de serie; 2.º opcional", "Dos (02) transductores de ultrasonido incluidos"], ["Pantalla", "5,6\" color TFT plegable", "6,5\" color (táctil opcional)", "7\" color TFT", "8,4\" color táctil", "≥ 5,5\" a color"], ["Rango de FCF", "50–240 lpm (serie F)", "50–240 lpm", "30–240 lpm", "s/d", "50–240 lpm o más amplio"], ["Contracciones (TOCO)", "Externo 0–100", "Externo", "Externo", "Externo", "TOCO externo 0–100"], ["Movimiento fetal", "Automático y marcador manual", "Perfil de movimiento fetal", "Registro de movimiento fetal", "Automático y marcador manual", "Detección automática y marcador manual"], ["Registrador", "s/d", "Registrador térmico integrado", "Térmico, papel plegado en Z", "Impresora integrada de 150 mm", "Registrador térmico integrado"], ["Almacenamiento / análisis", "Datos a PC (software Insight), USB", "s/d", "Hasta 150 pacientes; análisis CTG", "Análisis Dawes-Redman (opcional)", "Almacenamiento y revisión de trazos; exportación a PC"], ["Batería", "Li-ion recargable", "Opcional, hasta 4 h", "Opcional", "Opcional, hasta 4 h", "Batería recargable (deseable)"], ["Conectividad", "PC y central de monitoreo", "Serial, LAN", "USB, PC", "RS232, USB (x2), inalámbrico", "Conexión a PC o central (USB, LAN o serial)"], ["Alimentación", "100–240 V CA", "s/d", "100–240 V CA (adaptador)", "85–264 V, 50/60 Hz", "220 V, 60 Hz"]], "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes. En Huntleigh el modo gemelar requiere adquirir el segundo transductor."}, "D-17": {"den": "PULSIOXÍMETRO", "brands": ["Nonin 7500", "Edan H100B", "Masimo Rad-5", "Mindray PM-60"], "rows": [["Tipo", "Sobremesa", "Portátil de mano", "Portátil de mano", "Portátil de mano", "Sobremesa o portátil"], ["Rango SpO2", "0–100 %", "s/d", "1–100 %", "s/d", "0–100 % (o 1–100 %)"], ["Exactitud SpO2", "± 2 % (70–100 %)", "s/d", "± 2 % (70–100 %, sin movimiento)", "s/d", "± 2 % o mejor en 70–100 %"], ["Rango de pulso", "18–321 lpm", "s/d", "25–240 lpm", "s/d", "30–240 lpm o más amplio"], ["Batería", "NiMH, 16 h mín.", "Recargable con base de carga", "Pilas AA", "s/d", "Batería con autonomía ≥ 12 h"], ["Memoria", "s/d", "300 h de datos, 100 pacientes, tendencias", "s/d", "s/d", "Memoria de tendencias (deseable)"], ["Alarmas", "Visuales (LED)", "s/d", "Audibles y visuales", "s/d", "Alarmas audibles y visuales de límites"]], "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes."}, "D-259": {"den": "GLUCÓMETRO PORTÁTIL", "brands": ["Roche Accu-Chek Guide", "OneTouch Select Plus", "Ascensia Contour Plus", "Abbott FreeStyle Optium Neo"], "rows": [["Rango de medición", "10–600 mg/dL", "20–600 mg/dL", "10–600 mg/dL", "20–500 mg/dL", "20–500 mg/dL o más amplio"], ["Volumen de muestra", "0,6 µL", "1,0 µL", "0,6 µL", "0,6 µL", "≤ 1 µL"], ["Tiempo de resultado", "4 s", "5 s", "5 s", "5 s", "≤ 5 s"], ["Memoria", "720 resultados", "500 resultados", "800 resultados", "1000 eventos", "≥ 500 resultados"], ["Norma de exactitud", "ISO 15197:2013", "ISO 15197:2013", "ISO 15197:2013", "ISO 15197:2013", "Cumplimiento de ISO 15197:2013"]], "nota": "Valores de catálogos de los fabricantes; verificar con la ficha del modelo ofertado y la disponibilidad local de tiras reactivas."}}
+{
+ "D-15": {
+  "den": "MONITOR FETAL",
+  "brands": [
+   "Edan F3",
+   "Philips Avalon FM20",
+   "Bistos BT-350L",
+   "Huntleigh Sonicaid Team3"
+  ],
+  "rows": [
+   [
+    "Pantalla",
+    "5,6\" color TFT plegable",
+    "6,5\" color (táctil opcional)",
+    "7\" color TFT",
+    "8,4\" color táctil",
+    "≥ 5,5\" a color"
+   ],
+   [
+    "Monitoreo gemelar",
+    "Sí, con verificación de superposición de señales",
+    "Sí, verificación cruzada de canales (Smart Pulse)",
+    "Sí, verificación cruzada de canales",
+    "Sí (único, gemelar o triple)",
+    "Gemelar con verificación cruzada de canales"
+   ],
+   [
+    "Rango de FCF",
+    "50–240 lpm (serie F)",
+    "50–240 lpm",
+    "30–240 lpm",
+    "s/d",
+    "50–240 lpm o más amplio"
+   ],
+   [
+    "Contracciones (TOCO)",
+    "Externo 0–100",
+    "Externo",
+    "Externo",
+    "Externo",
+    "TOCO externo 0–100"
+   ],
+   [
+    "Movimiento fetal",
+    "Automático y marcador manual",
+    "Perfil de movimiento fetal",
+    "Registro de movimiento fetal",
+    "Automático y marcador manual",
+    "Detección automática y marcador manual"
+   ],
+   [
+    "Registrador",
+    "s/d",
+    "Registrador térmico integrado",
+    "Térmico, papel plegado en Z",
+    "Impresora integrada de 150 mm",
+    "Registrador térmico integrado"
+   ],
+   [
+    "Almacenamiento / análisis",
+    "Datos a PC (software Insight), USB",
+    "s/d",
+    "Hasta 150 pacientes; análisis CTG",
+    "Análisis Dawes-Redman (opcional)",
+    "Almacenamiento y revisión de trazos; exportación a PC"
+   ],
+   [
+    "Batería",
+    "Li-ion recargable",
+    "Opcional, hasta 4 h",
+    "Opcional",
+    "Opcional, hasta 4 h",
+    "Batería recargable (deseable)"
+   ],
+   [
+    "Conectividad",
+    "PC y central de monitoreo",
+    "Serial, LAN",
+    "USB, PC",
+    "RS232, USB (x2), inalámbrico",
+    "Conexión a PC o central (USB, LAN o serial)"
+   ],
+   [
+    "Alimentación",
+    "100–240 V CA",
+    "s/d",
+    "100–240 V CA (adaptador)",
+    "85–264 V, 50/60 Hz",
+    "220 V, 60 Hz"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes."
+ },
+ "D-16": {
+  "den": "MONITOR FETAL GEMELAR",
+  "brands": [
+   "Edan F3",
+   "Philips Avalon FM20",
+   "Bistos BT-350L",
+   "Huntleigh Sonicaid Team3"
+  ],
+  "rows": [
+   [
+    "Monitoreo gemelar",
+    "Sí, con verificación de superposición de señales",
+    "Sí, verificación cruzada de canales (Smart Pulse)",
+    "Sí, verificación cruzada de canales",
+    "Sí (único, gemelar o triple)",
+    "Gemelar con verificación cruzada de canales"
+   ],
+   [
+    "Transductores de ultrasonido",
+    "2 (gemelar)",
+    "2 (gemelar)",
+    "2 (twin probe)",
+    "1 de serie; 2.º opcional",
+    "Dos (02) transductores de ultrasonido incluidos"
+   ],
+   [
+    "Pantalla",
+    "5,6\" color TFT plegable",
+    "6,5\" color (táctil opcional)",
+    "7\" color TFT",
+    "8,4\" color táctil",
+    "≥ 5,5\" a color"
+   ],
+   [
+    "Rango de FCF",
+    "50–240 lpm (serie F)",
+    "50–240 lpm",
+    "30–240 lpm",
+    "s/d",
+    "50–240 lpm o más amplio"
+   ],
+   [
+    "Contracciones (TOCO)",
+    "Externo 0–100",
+    "Externo",
+    "Externo",
+    "Externo",
+    "TOCO externo 0–100"
+   ],
+   [
+    "Movimiento fetal",
+    "Automático y marcador manual",
+    "Perfil de movimiento fetal",
+    "Registro de movimiento fetal",
+    "Automático y marcador manual",
+    "Detección automática y marcador manual"
+   ],
+   [
+    "Registrador",
+    "s/d",
+    "Registrador térmico integrado",
+    "Térmico, papel plegado en Z",
+    "Impresora integrada de 150 mm",
+    "Registrador térmico integrado"
+   ],
+   [
+    "Almacenamiento / análisis",
+    "Datos a PC (software Insight), USB",
+    "s/d",
+    "Hasta 150 pacientes; análisis CTG",
+    "Análisis Dawes-Redman (opcional)",
+    "Almacenamiento y revisión de trazos; exportación a PC"
+   ],
+   [
+    "Batería",
+    "Li-ion recargable",
+    "Opcional, hasta 4 h",
+    "Opcional",
+    "Opcional, hasta 4 h",
+    "Batería recargable (deseable)"
+   ],
+   [
+    "Conectividad",
+    "PC y central de monitoreo",
+    "Serial, LAN",
+    "USB, PC",
+    "RS232, USB (x2), inalámbrico",
+    "Conexión a PC o central (USB, LAN o serial)"
+   ],
+   [
+    "Alimentación",
+    "100–240 V CA",
+    "s/d",
+    "100–240 V CA (adaptador)",
+    "85–264 V, 50/60 Hz",
+    "220 V, 60 Hz"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes. En Huntleigh el modo gemelar requiere adquirir el segundo transductor."
+ },
+ "D-17": {
+  "den": "PULSIOXÍMETRO",
+  "brands": [
+   "Nonin 7500",
+   "Edan H100B",
+   "Masimo Rad-5",
+   "Mindray PM-60"
+  ],
+  "rows": [
+   [
+    "Tipo",
+    "Sobremesa",
+    "Portátil de mano",
+    "Portátil de mano",
+    "Portátil de mano",
+    "Sobremesa o portátil"
+   ],
+   [
+    "Rango SpO2",
+    "0–100 %",
+    "s/d",
+    "1–100 %",
+    "s/d",
+    "0–100 % (o 1–100 %)"
+   ],
+   [
+    "Exactitud SpO2",
+    "± 2 % (70–100 %)",
+    "s/d",
+    "± 2 % (70–100 %, sin movimiento)",
+    "s/d",
+    "± 2 % o mejor en 70–100 %"
+   ],
+   [
+    "Rango de pulso",
+    "18–321 lpm",
+    "s/d",
+    "25–240 lpm",
+    "s/d",
+    "30–240 lpm o más amplio"
+   ],
+   [
+    "Batería",
+    "NiMH, 16 h mín.",
+    "Recargable con base de carga",
+    "Pilas AA",
+    "s/d",
+    "Batería con autonomía ≥ 12 h"
+   ],
+   [
+    "Memoria",
+    "s/d",
+    "300 h de datos, 100 pacientes, tendencias",
+    "s/d",
+    "s/d",
+    "Memoria de tendencias (deseable)"
+   ],
+   [
+    "Alarmas",
+    "Visuales (LED)",
+    "s/d",
+    "Audibles y visuales",
+    "s/d",
+    "Alarmas audibles y visuales de límites"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas y catálogos públicos de los fabricantes."
+ },
+ "D-259": {
+  "den": "GLUCÓMETRO PORTÁTIL",
+  "brands": [
+   "Roche Accu-Chek Guide",
+   "OneTouch Select Plus",
+   "Ascensia Contour Plus",
+   "Abbott FreeStyle Optium Neo"
+  ],
+  "rows": [
+   [
+    "Rango de medición",
+    "10–600 mg/dL",
+    "20–600 mg/dL",
+    "10–600 mg/dL",
+    "20–500 mg/dL",
+    "20–500 mg/dL o más amplio"
+   ],
+   [
+    "Volumen de muestra",
+    "0,6 µL",
+    "1,0 µL",
+    "0,6 µL",
+    "0,6 µL",
+    "≤ 1 µL"
+   ],
+   [
+    "Tiempo de resultado",
+    "4 s",
+    "5 s",
+    "5 s",
+    "5 s",
+    "≤ 5 s"
+   ],
+   [
+    "Memoria",
+    "720 resultados",
+    "500 resultados",
+    "800 resultados",
+    "1000 eventos",
+    "≥ 500 resultados"
+   ],
+   [
+    "Norma de exactitud",
+    "ISO 15197:2013",
+    "ISO 15197:2013",
+    "ISO 15197:2013",
+    "ISO 15197:2013",
+    "Cumplimiento de ISO 15197:2013"
+   ]
+  ],
+  "nota": "Valores de catálogos de los fabricantes; verificar con la ficha del modelo ofertado y la disponibilidad local de tiras reactivas."
+ },
+ "D-96": {
+  "den": "DETECTOR DE LATIDOS FETALES DE SOBREMESA",
+  "brands": [
+   "Edan SD5",
+   "Newman Medical DigiDop DD-901",
+   "Huntleigh Sonicaid D920",
+   "Bistos BT-250"
+  ],
+  "rows": [
+   [
+    "Tipo",
+    "Sobremesa, sonda con cable (SD6: inalámbrica)",
+    "Sobremesa o montaje en pared",
+    "Sobremesa",
+    "Sobremesa",
+    "Equipo de sobremesa"
+   ],
+   [
+    "Pantalla de FCF",
+    "LCD 2,7\" retroiluminada",
+    "Pantalla de FCF",
+    "LCD con FCF, frecuencia de sonda y batería",
+    "LCD a color",
+    "Pantalla digital con FCF"
+   ],
+   [
+    "Rango de FCF",
+    "50–210 lpm, ±3 lpm",
+    "s/d",
+    "s/d",
+    "s/d",
+    "50–210 lpm o más amplio, ±3 lpm o mejor"
+   ],
+   [
+    "Sondas",
+    "2 y 3 MHz intercambiables",
+    "2 o 3 MHz (también vasculares)",
+    "2 o 3 MHz fija, impermeable",
+    "2 / 3 MHz",
+    "Al menos una sonda obstétrica de 2 o 3 MHz"
+   ],
+   [
+    "Intensidad ultrasónica",
+    "Ispta < 100 mW/cm², Iob < 20 mW/cm²",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Conforme a IEC 60601-2-37 (sin fijar 10 mW/cm²)"
+   ],
+   [
+    "Batería",
+    "Ni-MH recargable, ≥ 8 h",
+    "Recargable, base de carga",
+    "Red y batería recargable",
+    "s/d",
+    "Batería recargable, autonomía ≥ 4 h"
+   ],
+   [
+    "Grabación / audio",
+    "Grabación 240 s, 2 parlantes",
+    "2 parlantes frontales",
+    "2 parlantes",
+    "s/d",
+    "Parlante con control de volumen y salida de audífono"
+   ],
+   [
+    "Apagado automático",
+    "1 o 3 min sin señal",
+    "3 min sin uso",
+    "s/d",
+    "s/d",
+    "Apagado automático"
+   ],
+   [
+    "Peso",
+    "1,7 kg con batería y sonda",
+    "≈ 0,85 kg",
+    "s/d",
+    "s/d",
+    "≤ 2 kg"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambio clave: la ficha base exigía energía menor a 10 mW/cm², valor que no publica ninguna marca en esos términos; se reemplaza por el cumplimiento de IEC 60601-2-37."
+ },
+ "D-187": {
+  "den": "BALANZA DIGITAL NEONATAL",
+  "brands": [
+   "seca 336",
+   "ADE M112600",
+   "KERN MBC 15K2DM",
+   "Charder MS3500"
+  ],
+  "rows": [
+   [
+    "Capacidad",
+    "20 kg",
+    "20 kg",
+    "6 / 15 kg",
+    "s/d",
+    "≥ 15 kg"
+   ],
+   [
+    "División",
+    "5 g < 10 kg > 10 g",
+    "5 g",
+    "2 g / 5 g",
+    "s/d",
+    "≤ 5 g hasta 10 kg"
+   ],
+   [
+    "Bandeja",
+    "Plana, 595 × 255 mm",
+    "600 × 280 mm",
+    "600 × 280 mm",
+    "Bordes inclinados",
+    "Bandeja lavable con bordes de seguridad"
+   ],
+   [
+    "Funciones",
+    "TARA, HOLD, apagado automático, lactancia",
+    "Tara, memoria",
+    "Tara, HOLD, promedio",
+    "s/d",
+    "Tara, retención de peso (HOLD) y apagado automático"
+   ],
+   [
+    "Pantalla",
+    "LCD retroiluminada",
+    "LCD 30 mm",
+    "LCD 25 mm",
+    "s/d",
+    "Pantalla digital legible"
+   ],
+   [
+    "Alimentación",
+    "6 pilas AA; adaptador opcional",
+    "4 pilas AA; adaptador",
+    "Pilas (hasta 20 h), adaptador 100–240 V",
+    "s/d",
+    "Pilas y/o adaptador 220 V"
+   ],
+   [
+    "Aprobación",
+    "Clase III, uso médico",
+    "s/d",
+    "Clase III, dispositivo médico",
+    "s/d",
+    "Clase III (OIML R76) y registro sanitario"
+   ],
+   [
+    "Infantómetro",
+    "Opcional (seca 232 n / 234)",
+    "s/d",
+    "Opcional, 10–80 cm, 1 mm",
+    "s/d",
+    "No exigido (es la D-326)"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. La ficha base no tenía este código; se propone desde estas 4 marcas."
+ },
+ "D-325": {
+  "den": "BALANZA DIGITAL CON TALLÍMETRO ADULTO",
+  "brands": [
+   "seca 704 s",
+   "Detecto PD300DHR",
+   "KERN MPE 250K100HM",
+   "Marsden M-100"
+  ],
+  "rows": [
+   [
+    "Capacidad",
+    "300 kg",
+    "250 kg",
+    "250 kg",
+    "250–300 kg",
+    "≥ 200 kg"
+   ],
+   [
+    "División",
+    "50 g < 150 kg > 100 g",
+    "50 g < 100 kg > 100 g",
+    "100 g",
+    "100 g",
+    "≤ 100 g"
+   ],
+   [
+    "Tallímetro",
+    "Integrado, 7–230 cm, 1 mm",
+    "Integrado, 0,1 cm",
+    "Integrado, 90–205 cm",
+    "Integrado",
+    "Integrado, hasta ≥ 200 cm, división 1 mm"
+   ],
+   [
+    "Funciones",
+    "TARA, HOLD, BMI, madre-niño",
+    "BMI",
+    "BMI, HOLD",
+    "BMI",
+    "Tara, HOLD y cálculo de IMC"
+   ],
+   [
+    "Plataforma",
+    "Metálica antideslizante",
+    "s/d",
+    "365 × 360 mm",
+    "460 mm de largo",
+    "Antideslizante, lavable y desinfectable"
+   ],
+   [
+    "Alimentación",
+    "6 pilas AA; adaptador opcional",
+    "6 pilas AA; adaptador opcional",
+    "Pilas (20 h) y adaptador",
+    "Pilas",
+    "Red 220 V (adaptador) y/o pilas"
+   ],
+   [
+    "Aprobación",
+    "Clase III",
+    "Clase III (modelo OIML)",
+    "Clase III, dispositivo médico",
+    "s/d",
+    "Clase III (OIML R76) y registro sanitario"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambios clave: resolución de 500 g → 100 g (las 4 marcas lo cumplen); se retira la exigencia de plataforma de material sintético (seca usa metal); se acepta alimentación por pilas."
+ },
+ "D-288": {
+  "den": "REFRIGERADORA PARA MEDICAMENTOS",
+  "brands": [
+   "Helmer Horizon HPR113-GX",
+   "PHCbi MPR-S500H",
+   "Haier Biomedical HYC-390",
+   "Summit ACR1415"
+  ],
+  "rows": [
+   [
+    "Capacidad",
+    "13,3 pies³ (377 L)",
+    "19,5 pies³ (554 L)",
+    "13,8 pies³ (390 L)",
+    "14 pies³ (396 L)",
+    "≥ 13 pies³ (≥ 370 L)"
+   ],
+   [
+    "Rango de temperatura",
+    "+2 a +10 °C (fábrica +5 °C)",
+    "+2 a +14 °C",
+    "+2 a +8 °C",
+    "Según CDC (2–8 °C)",
+    "Control en todo el rango +2 a +8 °C"
+   ],
+   [
+    "Puerta",
+    "Vidrio, con cerradura",
+    "Vidrio doble con argón, corrediza",
+    "Vidrio, cerradura, autocierre",
+    "s/d",
+    "Vidrio doble o triple, con cerradura"
+   ],
+   [
+    "Interior",
+    "s/d",
+    "s/d",
+    "s/d",
+    "Acero inoxidable",
+    "Acero inoxidable o acero con recubrimiento sanitario"
+   ],
+   [
+    "Control / pantalla",
+    "Microprocesador",
+    "Microprocesador, OLED 0,1 °C",
+    "Microprocesador, LED",
+    "Digital",
+    "Microprocesador con pantalla digital (0,1 °C)"
+   ],
+   [
+    "Alarmas",
+    "Batería de respaldo 9 V",
+    "Alta, baja, puerta, falla eléctrica; remota",
+    "Alta, baja, puerta, falla, sensor; remota",
+    "s/d",
+    "Alta y baja temperatura, puerta abierta y falla eléctrica con batería de respaldo; contacto para alarma remota"
+   ],
+   [
+    "Registro de temperatura",
+    "Registrador gráfico opcional",
+    "Registro descargable por USB (3 meses)",
+    "Registrador integrado, USB",
+    "s/d",
+    "Registrador integrado con descarga USB o registrador gráfico"
+   ],
+   [
+    "Refrigerante",
+    "Libre de CFC",
+    "Natural (hidrocarburo)",
+    "HC, libre de CFC",
+    "s/d",
+    "Libre de CFC, de preferencia natural (HC)"
+   ],
+   [
+    "Descongelamiento",
+    "Automático",
+    "Automático",
+    "Automático",
+    "s/d",
+    "Automático"
+   ],
+   [
+    "Alimentación",
+    "220–240 V, 50/60 Hz",
+    "230 V, 50 Hz",
+    "220–240 V, 50/60 Hz",
+    "115 V",
+    "220 V, 60 Hz"
+   ]
+  ],
+  "nota": "s/d: dato no publicado en la fuente consultada; confirmar en la indagación de mercado. Valores tomados de fichas, manuales y catálogos públicos de los fabricantes. Cambios clave: capacidad de 14 pies³ exactos → mínimo 13 pies³; se acepta interior distinto al acero inoxidable; el «doble sensor» se reemplaza por sensor de control + registro independiente."
+ }
+}
