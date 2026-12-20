@@ -495,7 +495,84 @@ function vRes(){const st=stats(),b=bud(),eq=R.filter(r=>r.pv==='EQ'),oc=R.filter
  if(!ready&&C.length)Promise.all([loadEE(),loadOPT(),loadNRM()]).then(()=>{if(UI.tab==='resumen')vRes();head()})}
 
 /* ---------- navegación ---------- */
-const V={resumen:vRes,proyecto:vProy,pma:vPMA,equipos:vEq,eett:vEE,presupuesto:vPres,memoria:vMem,cronograma:vCro};
+/* ---------- normativa ---------- */
+let NC=null,NCp=null,ND={},NOV=null,NIX=null;const NT={m:'cat',q:'',tema:'',est:'',cq:'',cn:''};
+const EST={vigente:['Vigente','#2f8a4f'],derogada:['Derogada','#b4413c'],confirmar:['Por confirmar','#c08a1e']};
+const estChip=e=>{const x=EST[e]||EST.confirmar;return`<span class="est" style="--g:${x[1]}">${x[0]}</span>`};
+async function loadNOV(){NOV=null;if(!CL||!sb)return;try{const{data,error}=await sb.from('normativa').select('id,datos,eliminado,actualizado');if(!error)NOV=data}catch(e){}}
+function loadNC(){return NCp||(NCp=Promise.all([fetch('normativa.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('nrm_desc.json').then(r=>r.ok?r.json():{}).catch(()=>({})),loadNOV()]).then(([a,d])=>{NC=a;ND=d||{};return a}).catch(()=>{NCp=null;NC={normas:[],act:''};return NC}))}
+function normList(){const m=new Map(NC.normas.map(x=>[x.id,{...x}]));if(NOV)for(const o of NOV){if(o.eliminado)m.delete(o.id);else m.set(o.id,{...(m.get(o.id)||{}),...o.datos,id:o.id,_ed:o.actualizado})}return[...m.values()]}
+const TEMAS=['Infraestructura y equipamiento','Categorización y cartera','Organización de UPSS','Edificación (RNE)','Instalaciones','Gases medicinales','Protección radiológica','Residuos y bioseguridad','Dispositivos médicos','Seguridad y salud en el trabajo'];
+function vNorm(){for(const b of $('#nseg').children)b.classList.toggle('on',b.dataset.m===NT.m);const el=$('#nrm');
+ if(!NC){el.innerHTML='<p class="mu">Cargando normativa…</p>';loadNC().then(()=>{if(UI.tab==='normativa')vNorm()});return}
+ NT.m==='cat'?nCat(el):nQry(el)}
+$('#nseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NT.m=b.dataset.m;vNorm()});
+function nCat(el){const A=normList(),tm=[...new Set([...TEMAS,...A.map(x=>x.tema)])].filter(t=>A.some(x=>x.tema===t));
+ const c=k=>A.filter(x=>x.est===k).length;
+ el.innerHTML=`<div class="nk"><div class="card"><b>${A.length}</b><span>normas en el catálogo</span></div><div class="card"><b>${c('vigente')}</b><span>vigentes verificadas</span></div><div class="card"><b>${c('confirmar')}</b><span>por confirmar</span></div><div class="card"><b>${c('derogada')}</b><span>derogadas o sin efecto</span></div></div>
+ <div class="bar"><input type="search" id="nq" placeholder="Buscar norma, resolución o tema…" value="${esc(NT.q)}"><select id="nt" style="flex:0 1 240px"><option value="">Tema: todos</option>${tm.map(t=>`<option${t===NT.tema?' selected':''}>${esc(t)}</option>`).join('')}</select><select id="ne" style="flex:0 1 200px"><option value="">Estado: todos</option>${Object.entries(EST).map(([k,v])=>`<option value="${k}"${k===NT.est?' selected':''}>${v[0]}</option>`).join('')}</select>${PADM&&CL?'<button class="b s" id="nAdd">Agregar norma</button>':''}</div>
+ <div class="nl" id="nlist"></div>
+ <p class="note">Vigencia revisada en fuentes oficiales (El Peruano, gob.pe) al ${esc(NC.act||'—')}. Las normas «Por confirmar» no se han verificado: revísalas antes de citarlas en el expediente. ${PADM?(NOV?'Como administrador de plataforma puedes editar el catálogo; los cambios los ven todos los usuarios.':'Para editar el catálogo ejecuta <b>05_normativa.sql</b> en Supabase.'):''}</p>`;
+ const draw=()=>{const q=UP(NT.q.trim()),by=Object.fromEntries(A.map(x=>[x.id,x]));const F=A.filter(x=>(!NT.tema||x.tema===NT.tema)&&(!NT.est||x.est===NT.est)&&(!q||UP([x.cod,x.tit,x.disp,x.tema,x.nota,(x.mod||[]).join(' '),x.emisor].join(' ')).includes(q)));
+  const ord={vigente:0,confirmar:1,derogada:2};
+  $('#nlist').innerHTML=F.length?tm.filter(t=>F.some(x=>x.tema===t)).map(t=>`<h3>${esc(t)}</h3>`+F.filter(x=>x.tema===t).sort((a,b)=>ord[a.est]-ord[b.est]).map(x=>{const r=x.reemp&&by[x.reemp];
+   const doc=x.url?`<a class="b s" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Ver documento oficial</a>`:`<a class="b s" href="https://www.gob.pe/busquedas?term=${encodeURIComponent(x.disp||x.cod)}" target="_blank" rel="noopener noreferrer">Buscar en gob.pe</a>`;
+   return`<div class="nc${x.est==='derogada'?' der':''}"><div class="hd2"><b>${esc(x.cod)}</b>${estChip(x.est)}${x.nivel?`<span class="tag">${esc(x.nivel)}</span>`:''}</div>
+   <p>${esc(x.tit)}</p><div class="meta">Aprobada por ${esc(x.disp)}${x.fecha?' · '+esc(x.fecha):''}${x.emisor?' · '+esc(x.emisor):''}${x.ver&&x.est!=='confirmar'?' · revisada '+esc(x.ver):''}</div>
+   ${(x.mod||[]).length?`<ul>${x.mod.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+   ${r?`<p class="meta">Reemplazada por <button class="lk" data-goto="${esc(r.id)}">${esc(r.cod)}</button></p>`:''}${x.nota?`<p class="meta">${esc(x.nota)}</p>`:''}
+   <div class="acts2">${doc}${x.eq&&B.normas[x.eq]?`<button class="b s" data-eqn="${esc(x.eq)}">Ver su equipamiento</button>`:''}${PADM&&NOV?`<button class="b s" data-ned="${esc(x.id)}">Editar</button>`:''}</div></div>`}).join('')).join(''):'<div class="empty">Ninguna norma coincide con el filtro.</div>'};
+ draw();
+ $('#nq').oninput=e=>{NT.q=e.target.value;draw()};$('#nt').onchange=e=>{NT.tema=e.target.value;draw()};$('#ne').onchange=e=>{NT.est=e.target.value;draw()};
+ $('#nAdd')&&($('#nAdd').onclick=()=>nEdit(null));
+ $('#nlist').onclick=e=>{const t=e.target.closest('[data-goto],[data-eqn],[data-ned]');if(!t)return;
+  if(t.dataset.goto){const x=by2()[t.dataset.goto];NT.q=x?x.cod:'';NT.tema='';NT.est='';vNorm()}
+  else if(t.dataset.eqn){NT.m='eq';NT.cn=t.dataset.eqn;vNorm()}else nEdit(t.dataset.ned)};
+ const by2=()=>Object.fromEntries(normList().map(x=>[x.id,x]))}
+function nEdit(id){const A=normList(),x=id?A.find(n=>n.id===id):{est:'confirmar',tema:TEMAS[0],mod:[]};if(!x)return;
+ const f=(k,l,v)=>`<label class="f">${l}<input id="ne_${k}" value="${esc(v??x[k]??'')}"></label>`;
+ $('#dbx').innerHTML=`<h2>${id?'Editar norma':'Agregar norma'}</h2><div class="g2">${f('cod','Código')}${f('disp','Dispositivo que la aprueba')}</div>${f('tit','Título')}
+ <div class="g3">${f('fecha','Fecha')}${f('emisor','Emisor')}${f('nivel','Nivel / categorías')}</div>
+ <div class="g3"><label class="f">Tema<input id="ne_tema" list="ne_tl" value="${esc(x.tema||'')}"><datalist id="ne_tl">${TEMAS.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
+ <label class="f">Estado<select id="ne_est">${Object.entries(EST).map(([k,v])=>`<option value="${k}"${k===x.est?' selected':''}>${v[0]}</option>`).join('')}</select></label>
+ <label class="f">Reemplazada por<select id="ne_reemp"><option value="">—</option>${A.filter(n=>n.id!==id).map(n=>`<option value="${esc(n.id)}"${n.id===x.reemp?' selected':''}>${esc(n.cod)}</option>`).join('')}</select></label></div>
+ ${f('url','Enlace al documento oficial (https://…)')}
+ <label class="f">Modificatorias <span>una por línea</span><textarea id="ne_mod">${esc((x.mod||[]).join('\n'))}</textarea></label>
+ <label class="f">Nota<textarea id="ne_nota" style="min-height:70px">${esc(x.nota||'')}</textarea></label>
+ <div class="msg" id="ne_msg" hidden></div>
+ <div class="bar" style="margin-top:12px"><button class="b p" id="ne_ok">Guardar</button><button class="b" id="ne_x">Cancelar</button>${id?'<button class="b w" id="ne_del">Ocultar del catálogo</button>':''}</div>`;
+ $('#dlg').classList.add('on');$('#ne_x').onclick=closeD;
+ const say=t=>{const m=$('#ne_msg');m.hidden=false;m.textContent=t};
+ const put=async(row)=>{const{error}=await sb.from('normativa').upsert(row);if(error)throw error;await loadNOV();closeD();vNorm()};
+ $('#ne_ok').onclick=async()=>{const g=k=>$('#ne_'+k).value.trim();const d={cod:g('cod'),tit:g('tit'),disp:g('disp'),fecha:g('fecha'),emisor:g('emisor'),nivel:g('nivel'),tema:g('tema')||'Otros',est:g('est'),reemp:g('reemp'),url:g('url'),nota:g('nota'),mod:g('mod').split('\n').map(s=>s.trim()).filter(Boolean),ver:g('est')==='confirmar'?null:new Date().toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'}).replace(/\./g,''),eq:x.eq||''};
+  if(!d.cod||!d.tit||!d.disp)return say('Completa código, título y dispositivo.');if(d.url&&!/^https:\/\/[^\s"'<>]+$/.test(d.url))return say('El enlace debe empezar con https://');
+  try{await put({id:id||('u_'+Date.now().toString(36)),datos:d,eliminado:false})}catch(e){say('No se pudo guardar. Se requiere ser administrador de plataforma con verificación en dos pasos. '+(e.message||''))}};
+ $('#ne_del')&&($('#ne_del').onclick=async e=>{if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Confirmar: ocultar';return}try{await put({id,datos:x,eliminado:true})}catch(er){say('No se pudo ocultar. '+(er.message||''))}})}
+function nIdx(){if(NIX)return NIX;NIX={};for(const[k,n]of Object.entries(B.normas)){const m={};n.items.forEach(([ai,c,q])=>{(m[c]||(m[c]=[])).push([ai,q])});NIX[k]=m}return NIX}
+const nDesc=(c,k)=>(ND[c]&&ND[c][k])||B.cat[c]||'';
+function nQry(el){const ks=Object.keys(NORMAS);
+ el.innerHTML=`<div class="bar"><input type="search" id="cq" placeholder="Código (ej. D-9), equipo (ej. monitor) o ambiente (ej. tópico)…" value="${esc(NT.cq)}"><select id="cn" style="flex:0 1 230px"><option value="">Norma: NTS 113, 110 y 119</option>${ks.map(k=>`<option value="${k}"${k===NT.cn?' selected':''}>${esc(NORMAS[k].t)} · ${esc(NORMAS[k].s)}</option>`).join('')}</select></div><div class="qr" id="qres"></div>`;
+ const draw=()=>{const q=UP(NT.cq.trim()),K=NT.cn?[NT.cn]:ks,I=nIdx(),o=$('#qres');
+  if(q.length<2){o.innerHTML=`<div class="empty">Escribe al menos 2 letras. Ejemplos: <button class="lk" data-q="D-9">D-9</button> · <button class="lk" data-q="MONITOR">monitor</button> · <button class="lk" data-q="TOPICO">tópico</button> · <button class="lk" data-q="E-202">E-202</button></div>`;return}
+  const cm=/^[A-Z]{1,4}-\d+[A-Z]?$/.test(q);
+  const C=Object.keys(B.cat).filter(c=>cm?c===q:(c.includes(q)||UP(B.cat[c]).includes(q)||(ND[c]&&Object.values(ND[c]).some(v=>UP(v).includes(q))))).filter(c=>K.some(k=>I[k][c]));
+  const AM=[];if(!cm)for(const k of K)B.normas[k].amb.forEach((a,ai)=>{if(UP(a[1]).includes(q))AM.push([k,ai])});
+  const amN=[...new Set(AM.map(([k,ai])=>UP(B.normas[k].amb[ai][1])))];
+  let h='';
+  if(C.length)h+=`<h3 style="margin:4px 0 0">Equipos (${C.length}${C.length>30?', se muestran 30':''})</h3>`+C.slice(0,30).map(c=>{
+   const ds=K.map(k=>[k,nDesc(c,k)]).filter(([k])=>I[k][c]),dif=new Set(ds.map(d=>UP(d[1]).replace(/[^A-Z0-9]/g,''))).size>1;
+   return`<div class="nc"><div class="hd2"><span class="tag">${esc(c)}</span><b>${esc(B.cat[c]||'')}</b>${ggChip(ggOf(c))}</div>
+   ${dif?`<div class="dif"><b>La descripción cambia entre normas:</b>${ds.map(([k,d])=>`<br>${esc(NORMAS[k].t.replace('-MINSA/DGIEM-V.01',''))}: ${esc(d)}`).join('')}</div>`:''}
+   ${K.map(k=>{const L=I[k][c];if(!L)return`<div class="no">${esc(NORMAS[k].t)}: no figura.</div>`;const n=B.normas[k],u=L.reduce((s,x)=>s+(+x[1]||0),0),nu=new Set(L.map(x=>n.amb[x[0]][0])).size;
+    return`<details><summary><b>${esc(NORMAS[k].t)}</b> · ${L.length} ambiente${L.length>1?'s':''} en ${nu} UPSS/UPS · ${fi(u)} unidades</summary><div class="scroll"><table><thead><tr><th>UPSS / UPS</th><th>Ambiente</th><th class="r">Cant.</th></tr></thead><tbody>${L.map(([ai,q2])=>`<tr><td>${esc(n.upss[n.amb[ai][0]])}</td><td><button class="lk" data-q="${esc(n.amb[ai][1])}">${esc(n.amb[ai][1])}</button></td><td class="r">${fi(q2)}</td></tr>`).join('')}</tbody></table></div></details>`}).join('')}</div>`}).join('');
+  if(amN.length)h+=`<h3 style="margin:10px 0 0">Ambientes (${amN.length}${amN.length>20?', se muestran 20':''})</h3>`+amN.slice(0,20).map(nm=>{const hs=AM.filter(([k,ai])=>UP(B.normas[k].amb[ai][1])===nm);const t0=B.normas[hs[0][0]].amb[hs[0][1]][1];
+   return`<div class="nc"><div class="hd2"><b>${esc(t0)}</b><span class="mu" style="font-size:13px">${hs.length} ocurrencia${hs.length>1?'s':''}</span></div>${hs.map(([k,ai])=>{const n=B.normas[k],it=(n._by?n._by[ai]:n.items.map((x,i)=>x[0]===ai?i:-1).filter(i=>i>=0)).map(i=>n.items[i]);
+    return`<details><summary><b>${esc(NORMAS[k].t)}</b> · ${esc(n.upss[n.amb[ai][0]])} · ${it.length} códigos</summary><div class="scroll"><table><thead><tr><th>Código</th><th>Descripción</th><th>GG</th><th class="r">Cant.</th></tr></thead><tbody>${it.map(([,c,q2])=>`<tr><td><button class="lk" data-q="${esc(c)}">${esc(c)}</button></td><td>${esc(nDesc(c,k))}</td><td>${ggChip(ggOf(c))}</td><td class="r">${fi(q2)}</td></tr>`).join('')}</tbody></table></div></details>`}).join('')}</div>`}).join('');
+  o.innerHTML=h||'<div class="empty">Sin resultados en '+(NT.cn?esc(NORMAS[NT.cn].t):'las NTS 113, 110 y 119')+'.</div>'};
+ draw();let tmr;$('#cq').oninput=e=>{NT.cq=e.target.value;clearTimeout(tmr);tmr=setTimeout(draw,160)};$('#cn').onchange=e=>{NT.cn=e.target.value;draw()};
+ $('#qres').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;NT.cq=b.dataset.q;$('#cq').value=NT.cq;draw();$('#cq').scrollIntoView({block:'nearest'})}}
+
+const V={resumen:vRes,proyecto:vProy,pma:vPMA,equipos:vEq,eett:vEE,presupuesto:vPres,memoria:vMem,cronograma:vCro,normativa:vNorm};
 function go(){if(!P)return;let t=location.hash.slice(1);if(!V[t])t='resumen';UI.tab=t;for(const s of document.querySelectorAll('section.v'))s.classList.toggle('on',s.id==='v-'+t);
  for(const a of $('#tabs').children)a.classList.toggle('on',a.getAttribute('href')==='#'+t);V[t]();scrollTo(0,0);LS.set('tab',t)}
 addEventListener('hashchange',go);
