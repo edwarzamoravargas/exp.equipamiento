@@ -111,6 +111,7 @@ body{padding-left:236px}
     <a href="#presupuesto"><i>5</i><span><b class="lg">Presupuesto</b><b class="sh">Presup.</b></span><em id="bd-presupuesto"></em></a>
     <a href="#memoria"><i>6</i><span>Memoria</span><em id="bd-memoria"></em></a>
     <a href="#cronograma"><i>7</i><span><b class="lg">Cronograma</b><b class="sh">Crono.</b></span><em id="bd-cronograma"></em></a>
+    <a href="#normativa" class="sep"><i>§</i><span><b class="lg">Normativa</b><b class="sh">Normas</b></span><em id="bd-normativa"></em></a>
   </nav>
   <div class="foot" id="sbfoot">Especialidad de Equipamiento</div>
 </aside>
@@ -382,6 +383,32 @@ label.f span{font-weight:400;color:var(--mut);font-size:13px}
   <p class="lead">Plazos en semanas desde el inicio. Los valores iniciales son referenciales: ajústalos al procedimiento de selección y a los plazos de entrega de los equipos de mayor complejidad.</p>
   <div class="gt" id="gt"></div>
   <div class="bar" style="margin-top:10px"><button class="b s" id="bFase">Agregar fase</button><span class="mu" id="gtot"></span></div>
+</section>
+<style>
+.tabs a.sep{margin-top:14px;position:relative}.tabs a.sep::before{content:"";position:absolute;left:10px;right:10px;top:-8px;border-top:1px solid color-mix(in srgb,var(--sbi) 22%,transparent)}
+@media(max-width:900px){.tabs a.sep{margin-top:0}.tabs a.sep::before{display:none}}
+.nk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.nk .card{padding:12px 14px}.nk b{display:block;font:700 24px/1.1 var(--fc);color:var(--pri)}.nk span{font-size:13px;color:var(--mut)}
+.nl{display:grid;gap:10px}.nl h3{margin:14px 0 2px;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.nc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.nc .hd2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nc .hd2 b{font:700 15px var(--fc)}
+.nc p{margin:6px 0 0}.nc ul{margin:6px 0 0;padding-left:18px;font-size:14px}.nc .meta{font-size:13.5px;color:var(--mut);margin-top:4px}
+.nc .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.nc .acts2 a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.est{display:inline-block;font:600 11.5px/1 var(--fc);padding:4px 8px;border-radius:99px;color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);border:1px solid color-mix(in srgb,var(--g) 32%,transparent);white-space:nowrap}
+.nc.der{opacity:.72}
+.qr{display:grid;gap:10px}.qr .nc details{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.qr summary{cursor:pointer;font-size:14px;padding:4px 0}.qr summary b{font-family:var(--fc)}
+.qr table{margin-top:6px}.qr td,.qr th{text-align:left}.qr td.r{text-align:center}
+.qr .dif{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.qr .no{color:var(--mut);font-size:14px;padding:4px 0}
+.lk{background:none;border:0;padding:0;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+@media(max-width:700px){.nk{grid-template-columns:repeat(2,minmax(0,1fr))}#v-normativa .bar>*{flex:1 1 100%!important}}
+</style>
+<section class="v" id="v-normativa">
+  <h2>Normativa técnica</h2>
+  <p class="lead">Normas que rigen el diseño y el equipamiento de establecimientos de salud, con su estado de vigencia, el dispositivo que las aprueba y sus modificatorias. También puedes consultar en qué norma, UPSS y ambiente aparece cada equipo.</p>
+  <div class="bar"><div class="seg" id="nseg"><button data-m="cat" class="on">Catálogo de normas</button><button data-m="eq">Consulta por equipo o ambiente</button></div></div>
+  <div id="nrm"></div>
 </section>
 </main>
 
