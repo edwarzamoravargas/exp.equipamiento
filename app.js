@@ -13,7 +13,8 @@ const NORMAS={
 const GGC={B:'#7b4fa8',C:'#2f8f9d',INST:'#3d8b4f',INF:'#3f63c2',E:'#c08a1e',MC:'#b5527c',MA:'#7a7f8a',V:'#8a5a3c',OC:'#d0642a'};
 const ggChip=g=>`<span class="gg" style="--g:${GGC[g]||'#888'}" title="${esc(GGL[g]||g)}">${esc(g)}</span>`;
 const GGL={OC:'Obra civil (Arquitectura / Instalaciones Sanitarias)',B:'Equipo biomédico',C:'Equipo complementario',INST:'Instrumental',INF:'Equipo informático',E:'Equipo electromecánico',MC:'Mobiliario clínico',MA:'Mobiliario administrativo',V:'Vehículo'};
-const PV={EQ:'EQ · Equipamiento',OC:'OC · Obra civil'};const pvN=v=>v==='OC'||v==='O'?'OC':'EQ';
+const PV={EQ:'EQ · Equipamiento',OC:'OC · Obra civil'};const pvN=v=>v==='OC'||v==='O'||v==='OCk'?'OC':'EQ';
+const ggPv=g=>{const p=P&&P.ggpv&&P.ggpv[g];if(p==='X')return'';if(p)return p;return(L.ggpv&&L.ggpv[g])||''};
 const CG=`1. Los equipos serán nuevos, sin uso, del año de fabricación vigente o del inmediato anterior a la fecha de entrega.
 2. Los dispositivos médicos contarán con registro sanitario vigente emitido por la DIGEMID, conforme a la Ley N° 29459.
 3. Se entregarán manuales de operación y de servicio técnico en idioma español, en versión impresa y digital.
@@ -37,7 +38,7 @@ const optOf=c=>OPT&&OPT[c]||null;
 function stOf(c){return optOf(c)?'opt':(L.sp[c]&&L.sp[c].car)?'pro':nrmOf(c)?'nrm':refOf(c)?'base':'sin'}
 const STL={opt:'Optimizada (marcas)',pro:'Texto propio',nrm:'Normalizada (reglas)',base:'Base Piura 2025',sin:'Sin ficha'};
 function refTxt(r){return r.s.map(([t,it])=>t.toUpperCase()+'\n'+it.map((x,i)=>(i+1)+'. '+x).join('\n')).join('\n\n')}
-let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{},po:{},cot:{}},db=null,uid=null,dl=null,R=[];
+let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{},po:{},cot:{},ggpv:{}},db=null,uid=null,dl=null,R=[];
 const UI={tab:'proyecto',vm:'a',lim:300,eeCode:null};
 
 /* ---------- almacenamiento ---------- */
@@ -78,15 +79,15 @@ function build(){R=[];
  for(const key of keysSorted()){const ai=aiOf(key),s=P.sel[key],a=N.amb[ai];if(!a)continue;const n=Math.max(1,num(s.n)||1);
   const mix=(s.mix||[]).filter(m=>N.amb[m]&&m!==ai);
   if(!mix.length){for(const ii of byAmb[ai]){const it=N.items[ii],code=it[1],k=key+'|'+ii,o=P.ov[k]||{},qn=it[2]*n;
-   const ru=ruleFor(code,a[1]),rq=ru&&ru.qd!==''&&ru.qd!=null?num(ru.qd)*n:null;R.push({k,ai,u:N.upss[a[0]],amb:a[1],cod:s.cod||'',sec:s.sec||'',code,desc:B.cat[code]||'',gg:ru&&ru.pv==='OC'?'OC':ggOf(code),qn,qd:o.qd??rq??qn,pv:pvN(o.pv||(ru&&ru.pv)),com:o.com||(ru&&ru.com)||'',rl:!!ru&&o.qd==null&&!o.com})}
+   const ru=ruleFor(code,a[1]),rq=ru&&ru.qd!==''&&ru.qd!=null?num(ru.qd)*n:null;R.push({k,ai,u:N.upss[a[0]],amb:a[1],cod:s.cod||'',sec:s.sec||'',code,desc:B.cat[code]||'',gg:ru&&ru.pv==='OC'?'OC':ggOf(code),qn,qd:o.qd??rq??qn,pv:pvN(o.pv||(ru&&ru.pv)||ggPv(ggOf(code))),com:o.com||(ru&&ru.com)||'',rl:!!ru&&o.qd==null&&!o.com})}
   sanRows(key,ai,s,a,[a[1]],a[1],n);continue}
   const comp=[ai,...mix],nm=comp.map(i=>N.amb[i][1]).join(' / '),agg=new Map();
   for(const ci of comp)for(const ii of byAmb[ci]){const it=N.items[ii];let g=agg.get(it[1]);if(!g)agg.set(it[1],g={sum:0,max:0,src:[]});
    g.sum+=it[2];g.max=Math.max(g.max,it[2]);if(!g.src.includes(ci))g.src.push(ci)}
   for(const[code,g]of agg){const k=key+'|c'+code,o=P.ov[k]||{},qn=g.max*n,ru=ruleFor(code,nm),rq=ru&&ru.qd!==''&&ru.qd!=null?num(ru.qd)*n:null;
-   R.push({k,ai,u:N.upss[a[0]],amb:nm,cod:s.cod||'',sec:s.sec||'',code,desc:B.cat[code]||'',gg:ru&&ru.pv==='OC'?'OC':ggOf(code),qn,qd:o.qd??rq??qn,pv:pvN(o.pv||(ru&&ru.pv)),com:o.com||(ru&&ru.com)||'',rl:!!ru&&o.qd==null&&!o.com,fu:g.src.length<comp.length?N.amb[g.src[0]][1]:'',cm:g.src.length>1})}
+   R.push({k,ai,u:N.upss[a[0]],amb:nm,cod:s.cod||'',sec:s.sec||'',code,desc:B.cat[code]||'',gg:ru&&ru.pv==='OC'?'OC':ggOf(code),qn,qd:o.qd??rq??qn,pv:pvN(o.pv||(ru&&ru.pv)||ggPv(ggOf(code))),com:o.com||(ru&&ru.com)||'',rl:!!ru&&o.qd==null&&!o.com,fu:g.src.length<comp.length?N.amb[g.src[0]][1]:'',cm:g.src.length>1})}
   sanRows(key,ai,s,a,comp.map(i=>N.amb[i][1]),nm,n)}
- for(const x of P.extra){const s=P.sel[x.ai],a=N.amb[aiOf(x.ai)];if(!a||!s)continue;R.push({k:'x|'+x.id,x:1,ik:String(x.ai),ai:aiOf(x.ai),u:N.upss[a[0]],amb:[aiOf(x.ai),...(s.mix||[])].filter(i=>N.amb[i]).map(i=>N.amb[i][1]).join(' / '),cod:s.cod||'',sec:s.sec||'',code:x.code,desc:x.desc,gg:ggOf(x.code,x.desc),qn:0,qd:x.qd,pv:pvN(x.pv),com:x.com||''})}}
+ for(const x of P.extra){const s=P.sel[x.ai],a=N.amb[aiOf(x.ai)];if(!a||!s)continue;R.push({k:'x|'+x.id,x:1,ik:String(x.ai),ai:aiOf(x.ai),u:N.upss[a[0]],amb:[aiOf(x.ai),...(s.mix||[])].filter(i=>N.amb[i]).map(i=>N.amb[i][1]).join(' / '),cod:s.cod||'',sec:s.sec||'',code:x.code,desc:x.desc,gg:ggOf(x.code,x.desc),qn:0,qd:x.qd,pv:pvN(x.pv||ggPv(ggOf(x.code,x.desc))),com:x.com||''})}}
 function bud(){const m=new Map();for(const r of R){if(r.pv!=='EQ'||!(r.qd>0))continue;let e=m.get(r.code);if(!e)m.set(r.code,e={code:r.code,desc:r.desc,gg:r.gg,q:0});e.q+=num(r.qd)}
  const L2=[...m.values()].map(e=>({...e,pu:num(L.pu[e.code]),p:num(L.pu[e.code])*e.q}));
  const cd=L2.reduce((s,e)=>s+e.p,0),gg=cd*num(P.pct.gg)/100,ut=cd*num(P.pct.ut)/100,sub=cd+gg+ut,igv=sub*num(P.pct.igv)/100;
@@ -276,6 +277,7 @@ function sanFor(name){const u=UP(name),k=shKind(name),m=new Map();if(!L.san)retu
   const hw=w=>new RegExp('(^|[^A-ZÑ])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(u);if(r.kw.length&&!r.kw.some(hw))continue;if(r.no.some(hw))continue;
   m.set(r.code,Math.max(m.get(r.code)||0,num(r.q)))}return m}
 const isSH=n=>{const u=UP(n).trim();return /(^|[^A-Z])(SS\.? ?HH|S\.? ?H\.?)([^A-Z]|$)|SERVICIOS? HIGIENICO|BAÑO|^(HOMBRES|MUJERES)$/.test(u)};
+const PVR={'':'Sin cambio',OC:'OC (grupo pasa a OC)',OCk:'OC (conserva su grupo)',EQ:'EQ'};
 const AMBR={'':'Todos los ambientes',nosh:'Solo ambientes que no son SS.HH.',sh:'Solo SS.HH.'};
 const ambOk=(r,amb)=>!(r.amb==='nosh'&&isSH(amb))&&!(r.amb==='sh'&&!isSH(amb));
 function ruleFor(code,amb){const p=P.rules&&P.rules[code];if(p)return ambOk(p,amb)?p:null;
@@ -294,15 +296,22 @@ function stdDlg(){const G=L.crit,PR=P.rules,off=P.critOff;
  const cnt=c=>R.filter(r=>r.code===c&&!r.x&&ruleFor(c,r.amb)).length;
  const row=c=>{const p=PR[c],g=G[c],r=p||g,act=p||!off.includes(c);
   const al=p?(g?'Este proyecto (reemplaza mi criterio)':'Solo este proyecto'):'Mis criterios'+(act?'':' · desactivado aquí');
-  return`<tr${act?'':' style="opacity:.55"'}><td><span class="tag">${esc(c)}</span></td><td>${esc(B.cat[c]||'')}</td><td>${qdTxt(r)}</td><td>${AMBR[r.amb||'']}</td><td>${r.pv==='OC'?'OC (grupo OC)':'Sin cambio'}</td><td>${esc(r.com)}</td><td>${esc(al)}</td><td>${act?cnt(c):0}</td><td style="white-space:nowrap"><button class="b s" data-ed="${esc(c)}">Editar</button>
+  return`<tr${act?'':' style="opacity:.55"'}><td><span class="tag">${esc(c)}</span></td><td>${esc(B.cat[c]||'')}</td><td>${qdTxt(r)}</td><td>${AMBR[r.amb||'']}</td><td>${PVR[r.pv||'']}</td><td>${esc(r.com)}</td><td>${esc(al)}</td><td>${act?cnt(c):0}</td><td style="white-space:nowrap"><button class="b s" data-ed="${esc(c)}">Editar</button>
   ${p?`<button class="b s w" data-rmp="${esc(c)}">${g?'Volver a mi criterio':'Quitar'}</button>`:`<button class="b s" data-tog="${esc(c)}">${act?'No aplicar aquí':'Aplicar aquí'}</button> <button class="b s w" data-rmg="${esc(c)}">Borrar de mis criterios</button>`}</td></tr>`};
+ const GGK=Object.keys(GGL).filter(g=>g!=='OC'),LG=L.ggpv||(L.ggpv={}),PG=P.ggpv||(P.ggpv={});
+ const ggCnt=g=>{let eq=0,oc=0;for(const r of R){if(r.gg!==g||r.san)continue;const q=num(r.qd);if(r.pv==='EQ')eq+=q;else oc+=q}return[eq,oc]};
+ const ggRow=g=>{const[eq,oc]=ggCnt(g),ef=ggPv(g);return`<tr><td style="text-align:left">${ggChip(g)} ${esc(GGL[g])}</td><td><select data-ggl="${g}"><option value="">Sin regla (EQ)</option><option value="EQ"${LG[g]==='EQ'?' selected':''}>EQ · Equipamiento</option><option value="OC"${LG[g]==='OC'?' selected':''}>OC · Obra civil</option></select></td>
+  <td><select data-ggp="${g}"><option value="">Usar mi criterio</option><option value="EQ"${PG[g]==='EQ'?' selected':''}>EQ · Equipamiento</option><option value="OC"${PG[g]==='OC'?' selected':''}>OC · Obra civil</option><option value="X"${PG[g]==='X'?' selected':''}>Sin regla aquí</option></select></td><td>${ef?'<b>'+ef+'</b>':'EQ'}</td><td class="r">${fi(eq)}</td><td class="r">${fi(oc)}</td></tr>`};
  dlg(`<h2>Criterios de diseño</h2><p class="mu">«Mis criterios» se guardan en tu biblioteca y se aplican a todos tus proyectos, incluidos los que cargues o crees después. También puedes fijar un criterio solo para este proyecto. Si editas una fila a mano en el listado, esa fila conserva tu valor.</p>
+ <h3 style="margin-top:4px">Quién provee, por grupo genérico</h3><p class="note" style="margin-top:0">Orden de prioridad: lo editado a mano en el listado → el criterio del código → la regla de su grupo genérico. El equipo conserva su grupo genérico aunque lo provea la Obra Civil.</p>
+ <div class="scroll" style="margin-bottom:14px"><table><thead><tr><th>Grupo genérico</th><th>Mis criterios (todos los proyectos)</th><th>Este proyecto</th><th>Regla vigente</th><th class="r">Und. EQ</th><th class="r">Und. OC</th></tr></thead><tbody>${GGK.map(ggRow).join('')}</tbody></table></div>
+ <h3>Criterios por código</h3>
  ${ks.length?`<div class="scroll" style="max-height:34vh;overflow:auto;margin-bottom:12px"><table><thead><tr><th>Código</th><th>Descripción</th><th>Cant. diseño por ambiente</th><th>Aplica en</th><th>Provee</th><th>Comentario</th><th>Alcance</th><th>Filas</th><th></th></tr></thead><tbody>${ks.map(row).join('')}</tbody></table></div>`:'<div class="empty" style="margin-bottom:12px">Aún no hay criterios.</div>'}
  <div class="g2"><label class="f">Código del catálogo<span>Código o parte de la descripción</span><input id="sc" list="scl" placeholder="Ej.: M-72"></label><datalist id="scl"></datalist>
  <label class="f">Cantidad de diseño por ambiente<span>Vacío = mantener la normativa</span><input id="sq" type="number" min="0" step="1"></label>
  <label class="f" style="grid-column:1/-1">Descripción<input id="sd" readonly></label>
  <label class="f">Aplica en<select id="sa">${Object.entries(AMBR).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
- <label class="f">Provee y grupo genérico<select id="sp2"><option value="">Sin cambio</option><option value="OC">OC · Arquitectura / Instalaciones Sanitarias</option></select></label>
+ <label class="f">Provee y grupo genérico<select id="sp2"><option value="">Sin cambio (manda la regla de su grupo genérico, si hay)</option><option value="OC">OC · Obra civil — el grupo pasa a OC</option><option value="OCk">OC · Obra civil — conserva su grupo genérico</option><option value="EQ">EQ · Equipamiento — aunque su grupo vaya a OC</option></select></label>
  <label class="f">Guardar en<select id="sg"><option value="g">Mis criterios (todos los proyectos)</option><option value="p">Solo este proyecto</option></select></label>
  <label class="f" style="grid-column:1/-1">Comentario<textarea id="sm" rows="2" style="font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit"></textarea></label></div>
  <div id="smsg"></div><div class="bar" style="margin-top:12px"><button class="b p" id="sok">Guardar criterio</button><button class="b s" id="sxo">Exportar mis criterios (.xlsx)</button><button class="b s" id="sxi">Importar criterios</button><input type="file" id="sxf" accept=".xlsx,.xls,.csv" hidden><button class="b" data-x>Cerrar</button></div>`);
@@ -310,6 +319,7 @@ function stdDlg(){const G=L.crit,PR=P.rules,off=P.critOff;
  sc.addEventListener('input',()=>{const q=UP(sc.value.trim());$('#sd').value=B.cat[q]||'';if(B.cat[q]||q.length<2)return;
   $('#scl').innerHTML=Object.entries(B.cat).filter(([k,v])=>k.includes(q)||UP(v).includes(q)).slice(0,40).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')});
  const done=()=>{build();touchP();touchL();stdDlg();vEq()};
+ $('#dbx').onchange=e=>{const t=e.target,g=t.dataset.ggl||t.dataset.ggp;if(!g)return;if(RO){done();return}if(t.dataset.ggl){if(t.value)LG[g]=t.value;else delete LG[g]}else{if(t.value)PG[g]=t.value;else delete PG[g]}done()};
  $('#dbx').onclick=async e=>{const d=e.target.dataset;
   if(d.ed){const c=d.ed,r=PR[c]||G[c];sc.value=c;$('#sd').value=B.cat[c]||'';$('#sq').value=r.qd??'';$('#sa').value=r.amb||'';$('#sp2').value=r.pv||'';$('#sg').value=PR[c]?'p':'g';$('#sm').value=r.com||'';$('#sm').focus()}
   if(d.rmp){delete PR[d.rmp];done()}
@@ -924,7 +934,7 @@ async function boot(){try{const r=await fetch('base.json');if(!r.ok)throw 0;cons
  if(window.claude&&claude.use){try{const to=new Promise(ok=>setTimeout(()=>ok(null),10000));const u=await Promise.race([claude.use('user'),to]);db=await Promise.race([claude.use('db'),to]);uid=u&&db?await u.id():null;dl=await Promise.race([claude.use('downloads'),to])}catch(e){db=null}}
  if(!(db&&uid))db=null;
  if(CFG&&window.supabase){$('#ld').textContent='Verificando sesión…';await cloudLogin();if(sessionStorage.getItem('eqx_idle')){sessionStorage.removeItem('eqx_idle')}}
- try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},po:l.po||{},cot:l.cot||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
+ try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},po:l.po||{},cot:l.cot||{},ggpv:l.ggpv||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
  let p=null;try{const last=LS.get('last');if(last)p=await getDoc('p_'+last);if(!p){const A=await listP();A.sort((a,b)=>b.upd-a.upd);p=A[0]||null}}catch(e){}
  $('#ld').remove();
  if(!p){p=newP('NTS113',!CL);P=p;setN();if(!CL)seedEj();if(!RO)await putDoc('p_'+p.id,p).catch(()=>{});if(!location.hash)location.hash='#equipos'}
