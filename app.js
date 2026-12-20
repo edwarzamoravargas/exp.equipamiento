@@ -37,7 +37,7 @@ const optOf=c=>OPT&&OPT[c]||null;
 function stOf(c){return optOf(c)?'opt':(L.sp[c]&&L.sp[c].car)?'pro':nrmOf(c)?'nrm':refOf(c)?'base':'sin'}
 const STL={opt:'Optimizada (marcas)',pro:'Texto propio',nrm:'Normalizada (reglas)',base:'Base Piura 2025',sin:'Sin ficha'};
 function refTxt(r){return r.s.map(([t,it])=>t.toUpperCase()+'\n'+it.map((x,i)=>(i+1)+'. '+x).join('\n')).join('\n\n')}
-let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{},po:{}},db=null,uid=null,dl=null,R=[];
+let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{},po:{},cot:{}},db=null,uid=null,dl=null,R=[];
 const UI={tab:'proyecto',vm:'a',lim:300,eeCode:null};
 
 /* ---------- almacenamiento ---------- */
@@ -446,10 +446,62 @@ function prfBar(b){const el=$('#prf');if(!el)return;if(!PRF.d){el.innerHTML='<sp
  const L2=b.L,con=L2.filter(e=>prRef(e.code)),vac=con.filter(e=>!(num(L.pu[e.code])>0)).length,apl=Object.keys(L.po||{}).filter(c=>L2.some(e=>e.code===c)).length,sin=L2.filter(e=>!prRef(e.code)).length;
  el.innerHTML=`<div class="tx"><b>Precios de referencia (prueba)</b> · planes Garayar y Yurimaguas + base de datos de costos (nivel II y III), precio máximo. Hay referencia para ${con.length} de ${L2.length} partidas; ${sin} sin referencia. ${apl?apl+' precios aplicados desde la base.':''}</div>
  <label>Año<input type="number" id="prfA" min="2024" max="2040" step="1" value="${PRF.anio2}" title="Proyección con ${fi((PRF.d.infl||0)*100)} % anual desde ${PRF.d.anio||2030}"></label>
- ${RO?'':`${vac?`<button class="b s p" id="prfOk">Aplicar a ${vac} sin precio</button>`:''}${apl?`<button class="b s" id="prfUn">Quitar los aplicados</button>`:''}`}`;
+ ${RO?'':`${vac?`<button class="b s p" id="prfOk">Aplicar a ${vac} sin precio</button>`:''}${apl?`<button class="b s" id="prfUn">Quitar los aplicados</button>`:''}<button class="b s" id="cotB">Cotizaciones${nCot()?' ('+nCot()+')':''}</button>`}`;
+ $('#cotB')&&($('#cotB').onclick=()=>cotDlg(b));
  $('#prfA').onchange=e=>{const v=Math.round(num(e.target.value));if(v<2024||v>2040)return;PRF.anio2=v;LS.set('prfA',String(v));vPres()};
  $('#prfOk')&&($('#prfOk').onclick=()=>{L.po=L.po||{};let n=0;for(const e of L2){if(num(L.pu[e.code])>0)continue;const r=prRef(e.code);if(!r)continue;L.pu[e.code]=r.p;L.po[e.code]={o:r.o,f:r.f,a:PRF.anio2};n++}touchL();head();vPres();$('#prinfo').textContent+=` · ${n} precios aplicados desde la base de referencia.`});
  $('#prfUn')&&($('#prfUn').onclick=e=>{if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Confirmar: quitar '+apl;return}for(const c of Object.keys(L.po||{})){if(L2.some(x=>x.code===c)){delete L.pu[c];delete L.po[c]}}touchL();head();vPres()})}
+/* cotizaciones (Excel/CSV) */
+const nCot=()=>Object.values(L.cot||{}).reduce((s,a)=>s+a.length,0);
+const ncode=v=>{const m=UP(String(v??'')).trim().match(/^([A-Z]{1,4})\s*-?\s*0*(\d+)([A-Z]?)$/);return m?m[1]+'-'+m[2]+m[3]:''};
+const nnum=v=>{if(typeof v==='number')return v;let t=String(v??'').replace(/[S\/$\s]/g,'');if(/,\d{1,2}$/.test(t)&&!/\.\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/,/g,'');const n=parseFloat(t);return isFinite(n)?n:0};
+function cotAgg(a,m){const v=a.map(x=>x.p).filter(x=>x>0);if(!v.length)return 0;return m==='min'?Math.min(...v):m==='avg'?Math.round(v.reduce((s,x)=>s+x,0)/v.length*100)/100:Math.max(...v)}
+function cotDlg(b){const PL=b.L,byC=new Map(PL.map(e=>[e.code,e])),dmap=new Map();for(const[c,d]of Object.entries(B.cat))dmap.set(UP(d).replace(/[^A-Z0-9]/g,''),c);
+ let rows=[],hdr=[],col={},fname='';
+ dlg(`<h2>Cotizaciones</h2><p class="mu" style="margin-top:0">Carga uno o más Excel o CSV de cotizaciones. La app busca las columnas de código, descripción y precio unitario, y cruza cada fila con las partidas del proyecto por código (o por descripción exacta de la norma).</p>
+ <div class="bar"><input type="file" id="cf" accept=".xlsx,.xls,.csv"><button class="b s" id="cTpl">Descargar plantilla para proveedores</button></div>
+ <div class="g3"><label class="f">Proveedor<input id="cp" placeholder="Nombre del proveedor"></label><label class="f">Fecha de la cotización<input id="cd" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label class="f" style="align-self:end;flex-direction:row;display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="ci" style="width:18px;min-height:0"> Los precios incluyen IGV (dividir entre ${fi(1+P.pct.igv/100)})</label></div>
+ <div id="cmap"></div><div id="cprev"></div>
+ <div class="msg" id="cmsg" hidden></div>
+ <h3>Cotizaciones guardadas</h3><div id="clist"></div>
+ <div class="bar" style="margin-top:12px;align-items:end"><label class="f">Si un código tiene varias cotizaciones, usar<select id="cm"><option value="max">Precio máximo</option><option value="avg">Promedio</option><option value="min">Precio mínimo</option></select></label>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="co" style="width:18px;min-height:0"> Reemplazar también precios escritos a mano</label>
+ <button class="b p" id="cAp">Aplicar cotizaciones al presupuesto</button><button class="b" data-x>Cerrar</button></div>`);
+ $('#dbx').classList.add('wide');$('#cm').value=LS.get('cotM')||'max';
+ const say=t=>{const m=$('#cmsg');m.hidden=!t;m.textContent=t||''};
+ const list=()=>{const C=L.cot||{},ks=Object.keys(C).filter(c=>C[c].length).sort((a,c)=>a.localeCompare(c,'es',{numeric:true}));const pv=new Map();for(const c of ks)for(const q of C[c])pv.set(q.prov,(pv.get(q.prov)||0)+1);
+  $('#clist').innerHTML=ks.length?`<p class="note">${nCot()} precios de ${pv.size} proveedor(es) en ${ks.length} códigos. ${[...pv].map(([p,n])=>`<span class="og">${esc(p)} · ${n}</span> <button class="lk" data-dp="${esc(p)}">quitar</button>`).join(' ')}</p><div class="scroll" style="max-height:260px;overflow:auto"><table><thead><tr><th>Código</th><th>Proveedor</th><th>Marca / modelo</th><th>Fecha</th><th class="r">P.U. S/</th></tr></thead><tbody>${ks.flatMap(c=>C[c].map(q=>`<tr><td><span class="tag">${esc(c)}</span></td><td>${esc(q.prov)}</td><td>${esc(q.mm||'')}</td><td>${esc(q.f||'')}</td><td class="r">${fmt(q.p)}</td></tr>`)).join('')}</tbody></table></div>`:'<p class="mu">Aún no hay cotizaciones guardadas.</p>'};
+ list();
+ $('#clist').onclick=e=>{const d=e.target.closest('[data-dp]');if(!d)return;if(!d.dataset.c){d.dataset.c=1;d.textContent='confirmar';return}const pr=d.dataset.dp;for(const c of Object.keys(L.cot)){L.cot[c]=L.cot[c].filter(q=>q.prov!==pr);if(!L.cot[c].length)delete L.cot[c]}touchL();list()};
+ const guess=h=>{const U=h.map(x=>UP(x));const f=(re,no)=>U.findIndex(x=>re.test(x)&&!(no&&no.test(x)));
+  const fd=[/DESCRIP|DENOMIN/,/EQUIPO|BIEN|NOMBRE/].map(re=>f(re,/C[OÓ]D/)).find(i=>i>=0);
+  return{c:f(/C[OÓ]D|CLAVE/),d:fd??-1,p:(()=>{let i=f(/UNIT|P\.? ?U\b|C\.? ?U\b/,/TOTAL|PARCIAL/);return i<0?f(/PRECIO|COSTO|IMPORTE|MONTO/,/TOTAL|PARCIAL/):i})(),m:f(/MARCA/),mo:f(/MODELO/)}};
+ const draw=()=>{if(!rows.length){$('#cmap').innerHTML='';$('#cprev').innerHTML='';return}
+  const opt=k=>`<select data-k="${k}"><option value="-1">—</option>${hdr.map((h,i)=>`<option value="${i}"${col[k]===i?' selected':''}>${esc(h||'Columna '+(i+1))}</option>`).join('')}</select>`;
+  $('#cmap').innerHTML=`<div class="g3" style="grid-template-columns:repeat(5,minmax(0,1fr))"><label class="f">Código${opt('c')}</label><label class="f">Descripción${opt('d')}</label><label class="f">Precio unitario${opt('p')}</label><label class="f">Marca${opt('m')}</label><label class="f">Modelo${opt('mo')}</label></div>`;
+  const div=$('#ci').checked?1+P.pct.igv/100:1;
+  const R2=rows.map(r=>{const p=col.p>=0?nnum(r[col.p])/div:0,dsc=col.d>=0?String(r[col.d]??'').trim():'';let c=col.c>=0?ncode(r[col.c]):'';let how='código';if(!c&&dsc){c=dmap.get(UP(dsc).replace(/[^A-Z0-9]/g,''))||'';how='descripción'}
+   return{c,dsc,p:Math.round(p*100)/100,mm:[col.m>=0?r[col.m]:'',col.mo>=0?r[col.mo]:''].filter(Boolean).join(' / '),how}}).filter(x=>x.p>0||x.dsc||x.c);
+  const ok=R2.filter(x=>x.c&&x.p>0&&byC.has(x.c)),fuera=R2.filter(x=>x.c&&x.p>0&&!byC.has(x.c)),sin=R2.filter(x=>!x.c&&x.p>0),sp=R2.filter(x=>x.c&&!(x.p>0));
+  $('#cprev').innerHTML=`<p class="note"><b>${R2.length}</b> filas leídas de ${esc(fname)}: <b>${ok.length}</b> coinciden con partidas del proyecto · ${fuera.length} con código que no está en el proyecto (se guardan igual) · ${sin.length} sin código reconocido · ${sp.length} sin precio.</p>
+  <div class="scroll" style="max-height:300px;overflow:auto"><table><thead><tr><th>Código</th><th>Descripción cotizada</th><th>Marca / modelo</th><th class="r">P.U. S/</th><th class="r">P.U. actual</th><th>Estado</th></tr></thead><tbody>${R2.slice(0,400).map(x=>{const e=byC.get(x.c),cur=e?num(L.pu[x.c]):0,man=e&&cur>0&&!(L.po||{})[x.c];
+   const st=!x.c?'<span class="og m">Sin código</span>':!(x.p>0)?'<span class="og m">Sin precio</span>':!e?'<span class="og m">No está en el proyecto</span>':man?'<span class="og m">Precio manual</span>':cur>0?'<span class="og">Reemplaza</span>':'<span class="og">Nuevo</span>';
+   return`<tr><td>${x.c?`<span class="tag">${esc(x.c)}</span>${x.how==='descripción'?' <small class="mu">por descripción</small>':''}`:''}</td><td style="text-align:left">${esc(x.dsc)}</td><td>${esc(x.mm)}</td><td class="r">${x.p>0?fmt(x.p):''}</td><td class="r">${e&&cur>0?fmt(cur):''}</td><td>${st}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="bar" style="margin-top:8px"><button class="b s p" id="cSv"${R2.some(x=>x.c&&x.p>0)?'':' hidden'}>Guardar ${R2.filter(x=>x.c&&x.p>0).length} precios de esta cotización</button></div>`;
+  $('#cSv')&&($('#cSv').onclick=()=>{const prov=$('#cp').value.trim()||fname.replace(/\.[^.]+$/,'');const f=$('#cd').value;L.cot=L.cot||{};let n=0;
+   for(const x of R2){if(!x.c||!(x.p>0))continue;const a=(L.cot[x.c]=(L.cot[x.c]||[]).filter(q=>q.prov!==prov));a.push({p:x.p,prov,f,mm:x.mm,d:x.dsc.slice(0,160)});n++}
+   touchL();rows=[];draw();$('#cf').value='';list();say(`${n} precios guardados de «${prov}». Pulsa «Aplicar cotizaciones al presupuesto» para usarlos.`)})};
+ $('#cmap').onchange=e=>{const k=e.target.dataset.k;if(k){col[k]=+e.target.value;draw()}};$('#ci').onchange=draw;
+ $('#cf').onchange=async e=>{const f=e.target.files[0];if(!f)return;say('Leyendo archivo…');try{await lib(XL);const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+  let best=null;for(const sn of wb.SheetNames){const A=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});for(let i=0;i<Math.min(A.length,40);i++){const g=guess(A[i].map(String));const sc=(g.c>=0)+(g.p>=0)*2+(g.d>=0);if(sc>=3&&(!best||sc>best.sc))best={sc,A,i,g}}}
+  if(!best){say('No se encontró una fila de títulos con «Código» o «Descripción» y «Precio unitario». Usa la plantilla o revisa el archivo.');return}
+  hdr=best.A[best.i].map(x=>String(x).trim());col=best.g;rows=best.A.slice(best.i+1).filter(r=>r.some(x=>String(x).trim()!==''));fname=f.name;if(!$('#cp').value)$('#cp').value=f.name.replace(/\.[^.]+$/,'').slice(0,60);say('');draw()}catch(x){say('No se pudo leer el archivo. Usa .xlsx, .xls o .csv.')}};
+ $('#cTpl').onclick=async()=>{say('Preparando plantilla…');try{await lib(XL);const wb=XLSX.utils.book_new();const sh=XLSX.utils.aoa_to_sheet([['Código','Descripción','Cantidad','Precio unitario (S/)','Marca','Modelo','Procedencia','Plazo de entrega (días)'],...PL.slice().sort((a,c)=>a.code.localeCompare(c.code,'es',{numeric:true})).map(e=>[e.code,e.desc,e.q,'','','','',''])]);sh['!cols']=[{wch:10},{wch:55},{wch:10},{wch:18},{wch:16},{wch:16},{wch:14},{wch:14}];XLSX.utils.book_append_sheet(wb,sh,'Cotización');
+  await saveF('Solicitud de cotizacion - '+(P.nombre||'proyecto').replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,60)+'.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})),say)}catch(x){say('No se pudo preparar la plantilla.')}};
+ $('#cAp').onclick=()=>{const m=$('#cm').value,ow=$('#co').checked;LS.set('cotM',m);L.po=L.po||{};let n=0,sk=0;const lb={max:'máx.',avg:'prom.',min:'mín.'}[m];
+  for(const e of PL){const a=(L.cot||{})[e.code];if(!a||!a.length)continue;const man=num(L.pu[e.code])>0&&!L.po[e.code];if(man&&!ow){sk++;continue}
+   const p=cotAgg(a,m);if(!(p>0))continue;L.pu[e.code]=p;L.po[e.code]={o:'Cotización',f:a.length>1?a.length+' cot. · '+lb:a[0].prov,a:a.length>1?'':a[0].f};n++}
+  touchL();head();closeD();vPres();$('#prinfo').textContent+=` · ${n} precios tomados de cotizaciones${sk?' ('+sk+' con precio manual no se tocaron)':''}.`}}
 function tot(b){$('#ptot').innerHTML=`<span>Costo directo de equipamiento</span><b>S/ ${fmt(b.cd)}</b><span>Gastos generales (${fi(P.pct.gg)} %)</span><b>S/ ${fmt(b.gg)}</b><span>Utilidad (${fi(P.pct.ut)} %)</span><b>S/ ${fmt(b.ut)}</b><span>Subtotal</span><b>S/ ${fmt(b.sub)}</b><span>IGV (${fi(P.pct.igv)} %)</span><b>S/ ${fmt(b.igv)}</b><span class="t">Presupuesto total</span><b class="t">S/ ${fmt(b.tot)}</b>`+(b.sin?`<span class="mu" style="grid-column:1/-1;font-size:13px">${b.sin} partidas aún sin precio unitario.</span>`:'')}
 $('#tpr').addEventListener('input',e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;const c=tr.dataset.c;if(e.target.value==='')delete L.pu[c];else L.pu[c]=num(e.target.value);if(L.po)delete L.po[c];{const o=tr.querySelector('[data-o]');if(o)o.innerHTML=e.target.value===''?'':'<span class="og m">Manual</span>'}touchL();
  const b=bud(),x=b.L.find(x=>x.code===c);tr.querySelector('[data-p]').textContent=fmt(x?x.p:0);tot(b);head();clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!a||!a.classList.contains('pu'))vPres()},1500)});
@@ -860,7 +912,7 @@ async function boot(){try{const r=await fetch('base.json');if(!r.ok)throw 0;cons
  if(window.claude&&claude.use){try{const to=new Promise(ok=>setTimeout(()=>ok(null),10000));const u=await Promise.race([claude.use('user'),to]);db=await Promise.race([claude.use('db'),to]);uid=u&&db?await u.id():null;dl=await Promise.race([claude.use('downloads'),to])}catch(e){db=null}}
  if(!(db&&uid))db=null;
  if(CFG&&window.supabase){$('#ld').textContent='Verificando sesión…';await cloudLogin();if(sessionStorage.getItem('eqx_idle')){sessionStorage.removeItem('eqx_idle')}}
- try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},po:l.po||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
+ try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},po:l.po||{},cot:l.cot||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
  let p=null;try{const last=LS.get('last');if(last)p=await getDoc('p_'+last);if(!p){const A=await listP();A.sort((a,b)=>b.upd-a.upd);p=A[0]||null}}catch(e){}
  $('#ld').remove();
  if(!p){p=newP('NTS113',!CL);P=p;setN();if(!CL)seedEj();if(!RO)await putDoc('p_'+p.id,p).catch(()=>{});if(!location.hash)location.hash='#equipos'}
