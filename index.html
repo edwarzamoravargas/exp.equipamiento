@@ -346,6 +346,7 @@ label.f span{font-weight:400;color:var(--mut);font-size:13px}
     </div>
   </div>
   <h3>Precios unitarios</h3>
+  <div class="card prf" id="prf"></div>
   <div class="bar">
     <input type="search" id="qpr" placeholder="Buscar código o equipo…">
     <select id="fpr"><option value="">Todas las partidas</option><option value="0">Solo sin precio</option></select>
@@ -356,6 +357,14 @@ label.f span{font-weight:400;color:var(--mut);font-size:13px}
   <div class="scroll"><table class="stack" id="tpu"></table></div>
 </section>
 
+<style>
+.prf{margin:0 0 12px;padding:12px 14px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.prf .tx{flex:1 1 280px;font-size:13.5px}.prf .tx b{font-weight:600}
+.prf label{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:600}.prf label input{width:84px;min-height:36px}
+.og{display:inline-block;font:600 11px/1 var(--fc);padding:3px 6px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--pri) 10%,transparent);color:var(--pri)}
+.og.m{background:var(--soft);color:var(--mut)}
+input.pu::placeholder{color:color-mix(in srgb,var(--mut) 70%,transparent);font-style:italic}
+</style>
 <style>
 .ms{margin-bottom:18px}
 .ms h3{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
