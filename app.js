@@ -443,7 +443,7 @@ function loadPRF(){return PRF.p||(PRF.p=fetch('precios_ref.json').then(r=>{if(!r
 function prRef(c){if(!PRF.d){loadPRF();return null}const x=PRF.d.p&&PRF.d.p[c];if(!x)return null;const f=Math.pow(1+(PRF.d.infl||0),PRF.anio2-(PRF.d.anio||2030));return{p:Math.round(x[0]*f*100)/100,o:x[1],f:x[2]}}
 function prfBar(b){const el=$('#prf');if(!el)return;if(!PRF.d){el.innerHTML='<span class="mu">Cargando base de precios de referencia…</span>';loadPRF();return}
  const L2=b.L,con=L2.filter(e=>prRef(e.code)),vac=con.filter(e=>!(num(L.pu[e.code])>0)).length,apl=Object.keys(L.po||{}).filter(c=>L2.some(e=>e.code===c)).length,sin=L2.filter(e=>!prRef(e.code)).length;
- el.innerHTML=`<div class="tx"><b>Precios de referencia (prueba)</b> · base Garayar + Yurimaguas, precio máximo. Hay referencia para ${con.length} de ${L2.length} partidas; ${sin} sin referencia. ${apl?apl+' precios aplicados desde la base.':''}</div>
+ el.innerHTML=`<div class="tx"><b>Precios de referencia (prueba)</b> · planes Garayar y Yurimaguas + base de datos de costos (nivel II y III), precio máximo. Hay referencia para ${con.length} de ${L2.length} partidas; ${sin} sin referencia. ${apl?apl+' precios aplicados desde la base.':''}</div>
  <label>Año<input type="number" id="prfA" min="2024" max="2040" step="1" value="${PRF.anio2}" title="Proyección con ${fi((PRF.d.infl||0)*100)} % anual desde ${PRF.d.anio||2030}"></label>
  ${RO?'':`${vac?`<button class="b s p" id="prfOk">Aplicar a ${vac} sin precio</button>`:''}${apl?`<button class="b s" id="prfUn">Quitar los aplicados</button>`:''}`}`;
  $('#prfA').onchange=e=>{const v=Math.round(num(e.target.value));if(v<2024||v>2040)return;PRF.anio2=v;LS.set('prfA',String(v));vPres()};
