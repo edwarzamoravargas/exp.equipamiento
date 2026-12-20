@@ -38,3 +38,8 @@ select '<id de la entidad>', id, 'admin' from auth.users where email = 'correo@e
 - **Nunca** coloques la clave `secret` / `service_role` en la app ni en GitHub.
 - Cada guardado de un proyecto crea una versión (se conservan las últimas 50) y queda en la bitácora.
 - La sesión se cierra sola tras 30 minutos sin actividad.
+
+## 8. Catálogo de normativa (pestaña «Normativa»)
+SQL Editor → pega `05_normativa.sql` → **Run**. Crea la tabla `normativa`: todos los usuarios la leen y solo el
+administrador de plataforma (con verificación en dos pasos) puede agregar normas, cambiar su estado u ocultarlas.
+Sin este paso la pestaña funciona igual con el catálogo base (`normativa.json`), pero no se puede editar.
