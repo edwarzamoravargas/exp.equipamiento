@@ -222,38 +222,40 @@ function fillF(){const us=[...new Set(R.map(r=>r.u))];const fu=$('#feu').value,f
 function filt(){const fu=$('#feu').value,fg=$('#feg').value,fp=$('#fep').value,q=UP($('#qeq').value.trim());
  return R.filter(r=>(!fu||r.u===fu)&&(!fg||r.gg===fg)&&(!fp||r.pv===fp)&&(!q||r.code.includes(q)||UP(r.desc).includes(q)||UP(r.amb).includes(q)))}
 /* vista previa PDF del listado y metrado */
-const PVO={m:'a',p:'',o:'h',z:0,c:1};
-function prevMet(){const el=$('#pv');
+const PVO={m:'a',p:'',o:'h',z:0,c:1,qn:1,qd:1};
+function prevMet(){const el=$('#pv'),ck=(id,t)=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="${id}" style="width:18px;min-height:0">${t}</label>`;
  el.innerHTML=`<div class="tb"><b>Vista PDF · Listado y metrado</b>
  <select id="pvm"><option value="a">Por ambiente</option><option value="c">Consolidado por código</option></select>
  <select id="pvp"><option value="">Provee: todos</option><option value="EQ">Solo EQ · Equipamiento</option><option value="OC">Solo OC · Obra civil</option></select>
  <select id="pvo"><option value="h">A4 horizontal</option><option value="v">A4 vertical</option></select>
- <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="pvz" style="width:18px;min-height:0">Incluir cantidad 0</label>
- <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="pvc" style="width:18px;min-height:0">Comentarios</label>
+ ${ck('pvn','Cant. normativa')}${ck('pvd','Cant. diseño')}${ck('pvc','Comentarios')}${ck('pvz','Incluir cantidad 0')}
  <button class="b s p" id="pvPr">Imprimir / Guardar PDF</button><button class="b s" id="pvX">Cerrar</button></div><div class="sheet" id="pvs"></div>`;
- $('#pvm').value=PVO.m;$('#pvp').value=PVO.p;$('#pvo').value=PVO.o;$('#pvz').checked=!!PVO.z;$('#pvc').checked=!!PVO.c;
- const draw=()=>{PVO.m=$('#pvm').value;PVO.p=$('#pvp').value;PVO.o=$('#pvo').value;PVO.z=$('#pvz').checked;PVO.c=$('#pvc').checked;
+ $('#pvm').value=PVO.m;$('#pvp').value=PVO.p;$('#pvo').value=PVO.o;$('#pvz').checked=!!PVO.z;$('#pvc').checked=!!PVO.c;$('#pvn').checked=!!PVO.qn;$('#pvd').checked=!!PVO.qd;
+ const draw=e=>{if(e&&e.target&&(e.target.id==='pvn'||e.target.id==='pvd')&&!$('#pvn').checked&&!$('#pvd').checked)(e.target.id==='pvn'?$('#pvd'):$('#pvn')).checked=true;
+  PVO.m=$('#pvm').value;PVO.p=$('#pvp').value;PVO.o=$('#pvo').value;PVO.z=$('#pvz').checked;PVO.c=$('#pvc').checked;PVO.qn=$('#pvn').checked;PVO.qd=$('#pvd').checked;
   $('#pvpg').textContent=`@media print{@page{size:A4 ${PVO.o==='h'?'landscape':'portrait'};margin:12mm 10mm 14mm}}`;
-  const sh=$('#pvs');sh.className='sheet '+PVO.o;const nm=NORMAS[P.norma];
-  const F=R.filter(r=>(!PVO.p||r.pv===PVO.p)&&(PVO.z||num(r.qd)>0));
+  const sh=$('#pvs');sh.className='sheet '+PVO.o;const nm=NORMAS[P.norma],QN=PVO.qn,QD=PVO.qd,cm=PVO.c;
+  const F=R.filter(r=>(!PVO.p||r.pv===PVO.p)&&(PVO.z||(QD&&num(r.qd)>0)||(QN&&num(r.qn)>0)));
   const hd=`<div class="ph"><h1>LISTADO Y METRADO DE EQUIPAMIENTO${PVO.m==='c'?' — CONSOLIDADO':''}${PVO.p?' — '+(PVO.p==='EQ'?'EQUIPAMIENTO (EQ)':'OBRA CIVIL (OC)'):''}</h1>
    <div><b>Proyecto:</b> ${esc(P.nombre||'—')}${P.cui?' · <b>CUI:</b> '+esc(P.cui):''}<br><b>Entidad:</b> ${esc(P.entidad||'—')}${P.ubic?' · <b>Ubicación:</b> '+esc(P.ubic):''}</div>
    <div style="text-align:right"><b>Norma:</b> ${esc(nm.t)}<br><b>Categoría:</b> ${esc(P.cat||'—')} · <b>Fecha:</b> ${esc(P.fecha||new Date().toLocaleDateString('es-PE'))}</div></div>`;
-  let body='',tq=0;const cm=PVO.c;
-  if(PVO.m==='a'){let n=0,lastU=null;const groups=[];let g=null;
+  const qh=(QN?'<th style="width:7%">Cant. normativa</th>':'')+(QD?'<th style="width:7%">Cant. diseño</th>':''),qc=(QN?1:0)+(QD?1:0);
+  let body='';
+  if(PVO.m==='a'){let n=0,lastU=null,tn=0,td=0;const groups=[];let g=null;
    for(const r of F){const key=r.k.split('|')[0]+'#'+r.amb;if(!g||g.key!==key){g={key,u:r.u,amb:r.amb,cod:r.cod,sec:r.sec,rows:[]};groups.push(g)}g.rows.push(r)}
-   const cols=cm?7:6;
-   body=`<table><thead><tr><th style="width:5%">N°</th><th style="width:9%">Código</th><th>Descripción</th><th style="width:6%">GG</th><th style="width:7%">Cant.</th><th style="width:7%">Provee</th>${cm?'<th style="width:24%">Comentario</th>':''}</tr></thead>`+
-    groups.map(g=>{let st=0;const up=g.u!==lastU?`<tr class="up"><td colspan="${cols}">${esc(g.u)}</td></tr>`:'';lastU=g.u;
-     const rows=g.rows.map(r=>{const q=num(r.qd);st+=q;return`<tr><td>${++n}</td><td>${esc(r.code)}</td><td class="l">${esc(r.desc)}</td><td>${esc(r.gg)}</td><td>${fi(q)}</td><td>${r.pv}</td>${cm?`<td class="l">${esc(r.com||'')}</td>`:''}</tr>`}).join('');tq+=st;
-     return`<tbody>${up}<tr class="am"><td colspan="${cols}">${g.cod?esc(g.cod)+' · ':''}${esc(g.amb)}${g.sec?' · '+esc(g.sec):''}</td></tr>${rows}<tr class="st"><td colspan="4" style="text-align:right">Subtotal del ambiente</td><td>${fi(st)}</td><td colspan="${cols-5}"></td></tr></tbody>`}).join('')+
-    `<tbody><tr class="tt"><td colspan="4" style="text-align:right">TOTAL DE UNIDADES</td><td>${fi(tq)}</td><td colspan="${cols-5}"></td></tr></tbody></table>`}
-  else{const m=new Map();for(const r of F){let e=m.get(r.code);if(!e)m.set(r.code,e={code:r.code,desc:r.desc,gg:r.gg,eq:0,oc:0});if(r.pv==='EQ')e.eq+=num(r.qd);else e.oc+=num(r.qd)}
-   const L2=[...m.values()].sort((a,b)=>a.gg.localeCompare(b.gg)||a.code.localeCompare(b.code,'es',{numeric:true}));let te=0,to=0,n=0;
-   body=`<table><thead><tr><th style="width:5%">N°</th><th style="width:10%">Código</th><th>Descripción</th><th style="width:7%">GG</th><th style="width:9%">Cant. EQ</th><th style="width:9%">Cant. OC</th><th style="width:9%">Total</th></tr></thead><tbody>`+
-    L2.map(e=>{te+=e.eq;to+=e.oc;return`<tr><td>${++n}</td><td>${esc(e.code)}</td><td class="l">${esc(e.desc)}</td><td>${esc(e.gg)}</td><td>${fi(e.eq)}</td><td>${fi(e.oc)}</td><td>${fi(e.eq+e.oc)}</td></tr>`}).join('')+
-    `<tr class="tt"><td colspan="4" style="text-align:right">TOTAL (${L2.length} códigos)</td><td>${fi(te)}</td><td>${fi(to)}</td><td>${fi(te+to)}</td></tr></tbody></table>`}
-  sh.innerHTML=hd+(F.length?body:'<p>No hay partidas con el filtro elegido.</p>')+`<div class="pf"><span>EQ: especialidad de Equipamiento · OC: Obra Civil (Arquitectura / Instalaciones Sanitarias)</span><span>${P.resp?'Responsable: '+esc(P.resp):''}</span></div>`};
+   const cols=4+qc+1+(cm?1:0),tail=1+(cm?1:0);
+   body=`<table><thead><tr><th style="width:5%">N°</th><th style="width:9%">Código</th><th>Descripción</th><th style="width:6%">GG</th>${qh}<th style="width:7%">Provee</th>${cm?'<th style="width:24%">Comentario</th>':''}</tr></thead>`+
+    groups.map(g=>{let sn=0,sd=0;const up=g.u!==lastU?`<tr class="up"><td colspan="${cols}">${esc(g.u)}</td></tr>`:'';lastU=g.u;
+     const rows=g.rows.map(r=>{const a=num(r.qn),b=num(r.qd);sn+=a;sd+=b;const dif=QN&&QD&&a!==b;return`<tr><td>${++n}</td><td>${esc(r.code)}</td><td class="l">${esc(r.desc)}</td><td>${esc(r.gg)}</td>${QN?`<td>${fi(a)}</td>`:''}${QD?`<td${dif?' style="font-weight:700"':''}>${fi(b)}</td>`:''}<td>${r.pv}</td>${cm?`<td class="l">${esc(r.com||'')}</td>`:''}</tr>`}).join('');tn+=sn;td+=sd;
+     return`<tbody>${up}<tr class="am"><td colspan="${cols}">${g.cod?esc(g.cod)+' · ':''}${esc(g.amb)}${g.sec?' · '+esc(g.sec):''}</td></tr>${rows}<tr class="st"><td colspan="4" style="text-align:right">Subtotal del ambiente</td>${QN?`<td>${fi(sn)}</td>`:''}${QD?`<td>${fi(sd)}</td>`:''}<td colspan="${tail}"></td></tr></tbody>`}).join('')+
+    `<tbody><tr class="tt"><td colspan="4" style="text-align:right">TOTAL DE UNIDADES</td>${QN?`<td>${fi(tn)}</td>`:''}${QD?`<td>${fi(td)}</td>`:''}<td colspan="${tail}"></td></tr></tbody></table>`}
+  else{const m=new Map();for(const r of F){let e=m.get(r.code);if(!e)m.set(r.code,e={code:r.code,desc:r.desc,gg:r.gg,qn:0,eq:0,oc:0});e.qn+=num(r.qn);if(r.pv==='EQ')e.eq+=num(r.qd);else e.oc+=num(r.qd)}
+   const L2=[...m.values()].sort((a,b)=>a.gg.localeCompare(b.gg)||a.code.localeCompare(b.code,'es',{numeric:true}));let tn=0,te=0,to=0,n=0;
+   body=`<table><thead><tr><th style="width:5%">N°</th><th style="width:10%">Código</th><th>Descripción</th><th style="width:7%">GG</th>${QN?'<th style="width:9%">Cant. normativa</th>':''}${QD?'<th style="width:9%">Diseño EQ</th><th style="width:9%">Diseño OC</th><th style="width:9%">Total diseño</th>':''}</tr></thead><tbody>`+
+    L2.map(e=>{tn+=e.qn;te+=e.eq;to+=e.oc;return`<tr><td>${++n}</td><td>${esc(e.code)}</td><td class="l">${esc(e.desc)}</td><td>${esc(e.gg)}</td>${QN?`<td>${fi(e.qn)}</td>`:''}${QD?`<td>${fi(e.eq)}</td><td>${fi(e.oc)}</td><td${QN&&e.qn!==e.eq+e.oc?' style="font-weight:700"':''}>${fi(e.eq+e.oc)}</td>`:''}</tr>`}).join('')+
+    `<tr class="tt"><td colspan="4" style="text-align:right">TOTAL (${L2.length} códigos)</td>${QN?`<td>${fi(tn)}</td>`:''}${QD?`<td>${fi(te)}</td><td>${fi(to)}</td><td>${fi(te+to)}</td>`:''}</tr></tbody></table>`}
+  const nota=QN&&QD?'Cant. normativa: según '+esc(nm.t)+' · Cant. diseño: cantidad adoptada en el proyecto (en negrita cuando difiere de la normativa).':QN?'Cant. normativa: según '+esc(nm.t)+'.':'Cant. diseño: cantidad adoptada en el proyecto.';
+  sh.innerHTML=hd+(F.length?body:'<p>No hay partidas con el filtro elegido.</p>')+`<div class="pf"><span>${nota}<br>EQ: especialidad de Equipamiento · OC: Obra Civil (Arquitectura / Instalaciones Sanitarias)</span><span>${P.resp?'Responsable: '+esc(P.resp):''}</span></div>`};
  draw();el.classList.add('on');el.scrollTop=0;
  el.onchange=draw;$('#pvX').onclick=()=>{el.classList.remove('on');el.innerHTML=''};$('#pvPr').onclick=()=>{const t=document.title;document.title='Listado y metrado - '+(P.nombre||'proyecto');window.print();setTimeout(()=>document.title=t,500)}}
 function vEq(){fillF();const F=filt(),T=$('#teq');
