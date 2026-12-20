@@ -439,9 +439,10 @@ function vPres(){const b=bud();$('#pgg_').value=P.pct.gg;$('#put_').value=P.pct.
  $('#tpu').innerHTML='<thead><tr><th>UPSS/UPS</th><th class="r">Costo directo S/</th><th class="r">% del total</th></tr></thead><tbody>'+[...um].map(([u,p])=>`<tr><td>${esc(u)}</td><td class="r">${fmt(p)}</td><td class="r">${b.cd?fi(p/b.cd*100):'0'} %</td></tr>`).join('')+'</tbody>'}
 /* precios de referencia (Garayar + Yurimaguas) */
 let PRF={anio2:2030,d:null,p:null};
-function loadPRF(){return PRF.p||(PRF.p=fetch('precios_ref.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PRF.d=j;PRF.anio2=+(LS.get('prfA')||j.anio);if(UI.tab==='presupuesto')vPres();return j}).catch(()=>{PRF.p=null;PRF.d={p:{}}}))}
+function loadPRF(){return PRF.p||(PRF.p=fetch('precios_ref.json?v=926',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PRF.d=j;PRF.anio2=+(LS.get('prfA')||j.anio);return j}).catch(()=>{PRF.d={p:{},err:1}}).then(()=>{if(UI.tab==='presupuesto')vPres()}))}
 function prRef(c){if(!PRF.d){loadPRF();return null}const x=PRF.d.p&&PRF.d.p[c];if(!x)return null;const f=Math.pow(1+(PRF.d.infl||0),PRF.anio2-(PRF.d.anio||2030));return{p:Math.round(x[0]*f*100)/100,o:x[1],f:x[2]}}
 function prfBar(b){const el=$('#prf');if(!el)return;if(!PRF.d){el.innerHTML='<span class="mu">Cargando base de precios de referencia…</span>';loadPRF();return}
+ if(PRF.d.err){el.innerHTML='<span class="mu">No se pudo cargar la base de precios de referencia. Recarga la página.</span>';return}
  const L2=b.L,con=L2.filter(e=>prRef(e.code)),vac=con.filter(e=>!(num(L.pu[e.code])>0)).length,apl=Object.keys(L.po||{}).filter(c=>L2.some(e=>e.code===c)).length,sin=L2.filter(e=>!prRef(e.code)).length;
  el.innerHTML=`<div class="tx"><b>Precios de referencia (prueba)</b> · planes Garayar y Yurimaguas + base de datos de costos (nivel II y III), precio máximo. Hay referencia para ${con.length} de ${L2.length} partidas; ${sin} sin referencia. ${apl?apl+' precios aplicados desde la base.':''}</div>
  <label>Año<input type="number" id="prfA" min="2024" max="2040" step="1" value="${PRF.anio2}" title="Proyección con ${fi((PRF.d.infl||0)*100)} % anual desde ${PRF.d.anio||2030}"></label>
