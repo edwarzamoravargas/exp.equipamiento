@@ -277,6 +277,7 @@ label.f span{font-weight:400;color:var(--mut);font-size:13px}
     <button class="b s" id="bAdd">Agregar equipo</button>
     <button class="b s" id="bStd">Criterios de diseño</button>
     <button class="b s" id="bSan">Aparatos sanitarios</button>
+    <button class="b s p" id="bPrev">Vista PDF</button>
   </div>
   <div id="eqinfo" class="note"></div>
   <div class="scroll tsc" id="tsc"><table id="teq"></table></div>
@@ -433,6 +434,26 @@ input.pu::placeholder{color:color-mix(in srgb,var(--mut) 70%,transparent);font-s
 .msg{padding:10px 12px;border-radius:10px;background:var(--soft);margin:10px 0;font-size:14px}
 </style>
 <div class="dlg" id="dlg"><div class="bx" id="dbx"></div></div>
+<style>
+#pv{position:fixed;inset:0;z-index:40;background:#6b6b70;overflow:auto;display:none}#pv.on{display:block}
+#pv .tb{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+#pv .tb select{width:auto;min-height:36px}#pv .tb b{margin-right:auto;font-size:15px}
+#pv .sheet{background:#fff;color:#111;margin:18px auto;padding:12mm;box-shadow:0 4px 18px rgb(0 0 0/.35);font:10pt/1.35 Arial,Helvetica,sans-serif}
+#pv .sheet.h{width:297mm;min-height:210mm}#pv .sheet.v{width:210mm;min-height:297mm}
+#pv .ph{display:grid;grid-template-columns:1fr auto;gap:4px 20px;border-bottom:2px solid #3b2051;padding-bottom:6px;margin-bottom:8px}
+#pv .ph h1{grid-column:1/-1;font:700 13pt Arial,sans-serif;text-align:center;margin:0 0 4px;color:#111;letter-spacing:.3px}
+#pv .ph div{font-size:8.5pt}#pv .ph b{font-weight:700}
+#pv table{width:100%;border-collapse:collapse;font-size:8.5pt;color:#111}
+#pv th{position:static;background:#e9e4ef;color:#111;border:1px solid #888;padding:4px;font-weight:700;text-transform:uppercase;font-size:7.5pt}
+#pv td{border:1px solid #aaa;padding:3px 4px;text-align:center;vertical-align:middle;color:#111}
+#pv td.l{text-align:left}#pv tr.am td{background:#f3f0f6;font-weight:700;text-align:left}#pv tr.up td{background:#3b2051;color:#fff;font-weight:700;text-align:left}
+#pv tr.st td{font-weight:700;background:#fafafa}#pv tr.tt td{font-weight:700;background:#e9e4ef}
+#pv tr{break-inside:avoid}#pv tr.up,#pv tr.am{break-after:avoid}#pv thead{display:table-header-group}
+#pv .pf{margin-top:10px;font-size:8pt;color:#444;display:flex;justify-content:space-between}
+@media print{body>*:not(#pv){display:none!important}#pv{position:static;background:#fff;overflow:visible;display:block!important}#pv .tb{display:none}#pv .sheet{margin:0;padding:0;box-shadow:none;width:auto!important;min-height:0!important}}
+</style>
+<div id="pv" aria-modal="true" role="dialog" aria-label="Vista previa PDF del listado"></div>
+<style id="pvpg"></style>
 
 <script src="lib/supabase.js"></script>
 <script src="config.js"></script>
