@@ -37,7 +37,7 @@ const optOf=c=>OPT&&OPT[c]||null;
 function stOf(c){return optOf(c)?'opt':(L.sp[c]&&L.sp[c].car)?'pro':nrmOf(c)?'nrm':refOf(c)?'base':'sin'}
 const STL={opt:'Optimizada (marcas)',pro:'Texto propio',nrm:'Normalizada (reglas)',base:'Base Piura 2025',sin:'Sin ficha'};
 function refTxt(r){return r.s.map(([t,it])=>t.toUpperCase()+'\n'+it.map((x,i)=>(i+1)+'. '+x).join('\n')).join('\n\n')}
-let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{}},db=null,uid=null,dl=null,R=[];
+let B=null,N=null,byAmb=[],P=null,L={pu:{},gg:{},sp:{},po:{}},db=null,uid=null,dl=null,R=[];
 const UI={tab:'proyecto',vm:'a',lim:300,eeCode:null};
 
 /* ---------- almacenamiento ---------- */
@@ -432,12 +432,25 @@ function vPres(){const b=bud();$('#pgg_').value=P.pct.gg;$('#put_').value=P.pct.
  tot(b);
  const q=UP($('#qpr').value.trim()),f=$('#fpr').value,F=b.L.filter(e=>(!q||e.code.includes(q)||UP(e.desc).includes(q))&&(f!=='0'||!e.pu)).sort((a,c)=>a.gg.localeCompare(c.gg)||a.code.localeCompare(c.code,'es',{numeric:true}));
  $('#prinfo').textContent=`${b.L.length} partidas · ${b.sin} sin precio unitario`;
- $('#tpr').innerHTML='<thead><tr><th>Código</th><th>Descripción</th><th>GG</th><th class="r">Cantidad</th><th class="r">P. unitario S/</th><th class="r">Parcial S/</th></tr></thead><tbody>'+
- F.map(e=>`<tr data-c="${esc(e.code)}"><td><span class="tag">${esc(e.code)}</span></td><td>${esc(e.desc)}</td><td>${e.gg}</td><td class="r">${fi(e.q)}</td><td class="r"><input class="pu" type="number" min="0" step="0.01" value="${esc(L.pu[e.code]??'')}" placeholder="0.00"></td><td class="r" data-p>${fmt(e.p)}</td></tr>`).join('')+'</tbody>';
+ $('#tpr').innerHTML='<thead><tr><th>Código</th><th>Descripción</th><th>GG</th><th class="r">Cantidad</th><th class="r">P. unitario S/</th><th>Origen</th><th class="r">Parcial S/</th></tr></thead><tbody>'+
+ F.map(e=>{const rf=prRef(e.code),po=(L.po||{})[e.code],hp=L.pu[e.code]!=null&&L.pu[e.code]!=='';return`<tr data-c="${esc(e.code)}"><td><span class="tag">${esc(e.code)}</span></td><td>${esc(e.desc)}</td><td>${e.gg}</td><td class="r">${fi(e.q)}</td><td class="r"><input class="pu" type="number" min="0" step="0.01" value="${esc(L.pu[e.code]??'')}" placeholder="${rf?'ref. '+fmt(rf.p):'0.00'}"${rf&&!hp?` title="Precio de referencia ${PRF.anio2}: S/ ${fmt(rf.p)} (${esc(rf.o)} · ${esc(rf.f)})"`:''}></td><td data-o>${hp?(po?`<span class="og" title="Aplicado de la base de referencia (${esc(po.f)}, ${po.a})">${esc(po.o)} · ${esc(po.f)}</span>`:'<span class="og m">Manual</span>'):(rf?'<span class="og m">Ref. disponible</span>':'')}</td><td class="r" data-p>${fmt(e.p)}</td></tr>`}).join('')+'</tbody>';
+ prfBar(b);
  const um=new Map();for(const r of R){if(r.pv!=='EQ')continue;const p=num(L.pu[r.code])*num(r.qd);um.set(r.u,(um.get(r.u)||0)+p)}
  $('#tpu').innerHTML='<thead><tr><th>UPSS/UPS</th><th class="r">Costo directo S/</th><th class="r">% del total</th></tr></thead><tbody>'+[...um].map(([u,p])=>`<tr><td>${esc(u)}</td><td class="r">${fmt(p)}</td><td class="r">${b.cd?fi(p/b.cd*100):'0'} %</td></tr>`).join('')+'</tbody>'}
+/* precios de referencia (Garayar + Yurimaguas) */
+let PRF={anio2:2030,d:null,p:null};
+function loadPRF(){return PRF.p||(PRF.p=fetch('precios_ref.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PRF.d=j;PRF.anio2=+(LS.get('prfA')||j.anio);if(UI.tab==='presupuesto')vPres();return j}).catch(()=>{PRF.p=null;PRF.d={p:{}}}))}
+function prRef(c){if(!PRF.d){loadPRF();return null}const x=PRF.d.p&&PRF.d.p[c];if(!x)return null;const f=Math.pow(1+(PRF.d.infl||0),PRF.anio2-(PRF.d.anio||2030));return{p:Math.round(x[0]*f*100)/100,o:x[1],f:x[2]}}
+function prfBar(b){const el=$('#prf');if(!el)return;if(!PRF.d){el.innerHTML='<span class="mu">Cargando base de precios de referencia…</span>';loadPRF();return}
+ const L2=b.L,con=L2.filter(e=>prRef(e.code)),vac=con.filter(e=>!(num(L.pu[e.code])>0)).length,apl=Object.keys(L.po||{}).filter(c=>L2.some(e=>e.code===c)).length,sin=L2.filter(e=>!prRef(e.code)).length;
+ el.innerHTML=`<div class="tx"><b>Precios de referencia (prueba)</b> · base Garayar + Yurimaguas, precio máximo. Hay referencia para ${con.length} de ${L2.length} partidas; ${sin} sin referencia. ${apl?apl+' precios aplicados desde la base.':''}</div>
+ <label>Año<input type="number" id="prfA" min="2024" max="2040" step="1" value="${PRF.anio2}" title="Proyección con ${fi((PRF.d.infl||0)*100)} % anual desde ${PRF.d.anio||2030}"></label>
+ ${RO?'':`${vac?`<button class="b s p" id="prfOk">Aplicar a ${vac} sin precio</button>`:''}${apl?`<button class="b s" id="prfUn">Quitar los aplicados</button>`:''}`}`;
+ $('#prfA').onchange=e=>{const v=Math.round(num(e.target.value));if(v<2024||v>2040)return;PRF.anio2=v;LS.set('prfA',String(v));vPres()};
+ $('#prfOk')&&($('#prfOk').onclick=()=>{L.po=L.po||{};let n=0;for(const e of L2){if(num(L.pu[e.code])>0)continue;const r=prRef(e.code);if(!r)continue;L.pu[e.code]=r.p;L.po[e.code]={o:r.o,f:r.f,a:PRF.anio2};n++}touchL();head();vPres();$('#prinfo').textContent+=` · ${n} precios aplicados desde la base de referencia.`});
+ $('#prfUn')&&($('#prfUn').onclick=e=>{if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Confirmar: quitar '+apl;return}for(const c of Object.keys(L.po||{})){if(L2.some(x=>x.code===c)){delete L.pu[c];delete L.po[c]}}touchL();head();vPres()})}
 function tot(b){$('#ptot').innerHTML=`<span>Costo directo de equipamiento</span><b>S/ ${fmt(b.cd)}</b><span>Gastos generales (${fi(P.pct.gg)} %)</span><b>S/ ${fmt(b.gg)}</b><span>Utilidad (${fi(P.pct.ut)} %)</span><b>S/ ${fmt(b.ut)}</b><span>Subtotal</span><b>S/ ${fmt(b.sub)}</b><span>IGV (${fi(P.pct.igv)} %)</span><b>S/ ${fmt(b.igv)}</b><span class="t">Presupuesto total</span><b class="t">S/ ${fmt(b.tot)}</b>`+(b.sin?`<span class="mu" style="grid-column:1/-1;font-size:13px">${b.sin} partidas aún sin precio unitario.</span>`:'')}
-$('#tpr').addEventListener('input',e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;const c=tr.dataset.c;if(e.target.value==='')delete L.pu[c];else L.pu[c]=num(e.target.value);touchL();
+$('#tpr').addEventListener('input',e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;const c=tr.dataset.c;if(e.target.value==='')delete L.pu[c];else L.pu[c]=num(e.target.value);if(L.po)delete L.po[c];{const o=tr.querySelector('[data-o]');if(o)o.innerHTML=e.target.value===''?'':'<span class="og m">Manual</span>'}touchL();
  const b=bud(),x=b.L.find(x=>x.code===c);tr.querySelector('[data-p]').textContent=fmt(x?x.p:0);tot(b);head();clearTimeout(tp);tp=setTimeout(()=>{const a=document.activeElement;if(!a||!a.classList.contains('pu'))vPres()},1500)});
 let tp,tr_;['pgg_','put_','pig_'].forEach((id,i)=>$('#'+id).addEventListener('input',e=>{P.pct[['gg','ut','igv'][i]]=Math.max(0,num(e.target.value));touchP();tot(bud())}));
 $('#qpr').addEventListener('input',()=>{clearTimeout(tr_);tr_=setTimeout(vPres,200)});$('#fpr').addEventListener('change',vPres);
@@ -846,7 +859,7 @@ async function boot(){try{const r=await fetch('base.json');if(!r.ok)throw 0;cons
  if(window.claude&&claude.use){try{const to=new Promise(ok=>setTimeout(()=>ok(null),10000));const u=await Promise.race([claude.use('user'),to]);db=await Promise.race([claude.use('db'),to]);uid=u&&db?await u.id():null;dl=await Promise.race([claude.use('downloads'),to])}catch(e){db=null}}
  if(!(db&&uid))db=null;
  if(CFG&&window.supabase){$('#ld').textContent='Verificando sesión…';await cloudLogin();if(sessionStorage.getItem('eqx_idle')){sessionStorage.removeItem('eqx_idle')}}
- try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
+ try{const l=await getDoc('lib');if(l)L={pu:l.pu||{},gg:l.gg||{},sp:l.sp||{},po:l.po||{},crit:l.crit,critV:l.critV,san:l.san}}catch(e){}
  let p=null;try{const last=LS.get('last');if(last)p=await getDoc('p_'+last);if(!p){const A=await listP();A.sort((a,b)=>b.upd-a.upd);p=A[0]||null}}catch(e){}
  $('#ld').remove();
  if(!p){p=newP('NTS113',!CL);P=p;setN();if(!CL)seedEj();if(!RO)await putDoc('p_'+p.id,p).catch(()=>{});if(!location.hash)location.hash='#equipos'}
