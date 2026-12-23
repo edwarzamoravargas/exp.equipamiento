@@ -33,7 +33,7 @@ const cmpOf=c=>{const o=OPT&&OPT[c];if(o&&o.comp)return{den:o.den,brands:o.comp.
 let OPT=null,OPTp=null,NRM=null,NRMp=null;
 function loadNRM(){return NRMp||(NRMp=fetch('eett_norm.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{NRM=j;return j}).catch(()=>{NRMp=null;NRM={};return NRM}))}
 const nrmOf=c=>NRM&&NRM[c]||null;
-function loadOPT(){return OPTp||(OPTp=fetch('eett_opt.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{OPT=j;return j}).catch(()=>{OPTp=null;OPT={};return OPT}))}
+function loadOPT(){return OPTp||(OPTp=fetch('eett_opt.json?v=19',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{OPT=j;return j}).catch(()=>{OPTp=null;OPT={};return OPT}))}
 const optOf=c=>OPT&&OPT[c]||null;
 function stOf(c){return optOf(c)?'opt':(L.sp[c]&&L.sp[c].car)?'pro':nrmOf(c)?'nrm':refOf(c)?'base':'sin'}
 const STL={opt:'Optimizada (marcas)',pro:'Texto propio',nrm:'Normalizada (reglas)',base:'Base Piura 2025',sin:'Sin ficha'};
@@ -221,6 +221,34 @@ function fillF(){const us=[...new Set(R.map(r=>r.u))];const fu=$('#feu').value,f
  $('#feg').innerHTML='<option value="">Todos los grupos</option>'+Object.entries(GGL).map(([k,v])=>`<option value="${k}"${k===fg?' selected':''}>${k} · ${v}</option>`).join('')}
 function filt(){const fu=$('#feu').value,fg=$('#feg').value,fp=$('#fep').value,q=UP($('#qeq').value.trim());
  return R.filter(r=>(!fu||r.u===fu)&&(!fg||r.gg===fg)&&(!fp||r.pv===fp)&&(!q||r.code.includes(q)||UP(r.desc).includes(q)||UP(r.amb).includes(q)))}
+/* vista previa PDF de las especificaciones técnicas */
+const PVE={c:'*',o:'v',g:1,i:1,n:1};
+async function prevEE(){const el=$('#pv'),C=codes();if(!C.length){alert('Aún no hay equipos con especificaciones (solo se incluyen los que provee EQ).');return}
+ el.innerHTML='<div class="tb"><b>Vista PDF · Especificaciones técnicas</b><button class="b s" id="pvX">Cerrar</button></div><div class="sheet v"><p>Cargando fichas…</p></div>';el.classList.add('on');$('#pvX').onclick=()=>{el.classList.remove('on');el.innerHTML=''};
+ await Promise.all([loadEE(),loadOPT(),loadNRM()]);if(!el.classList.contains('on'))return;
+ if(PVE.c!=='*'&&!C.some(c=>c.code===PVE.c))PVE.c='*';
+ const ck=(id,t)=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="${id}" style="width:18px;min-height:0">${t}</label>`;
+ el.innerHTML=`<div class="tb"><b>Vista PDF · Especificaciones técnicas</b>
+ <select id="pec" style="max-width:320px"><option value="*">Todas las fichas (${C.length})</option>${C.map(c=>`<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.desc)}</option>`).join('')}</select>
+ <select id="peo"><option value="v">A4 vertical</option><option value="h">A4 horizontal</option></select>
+ ${ck('peg','Condiciones generales')}${ck('pei','Imagen referencial')}${ck('pen','Nota de cantidad y ubicación')}
+ <button class="b s p" id="pvPr">Imprimir / Guardar PDF</button><button class="b s" id="pvX">Cerrar</button></div><div id="pvs"></div>`;
+ $('#pec').value=PVE.c;$('#peo').value=PVE.o;$('#peg').checked=!!PVE.g;$('#pei').checked=!!PVE.i;$('#pen').checked=!!PVE.n;
+ const draw=()=>{PVE.c=$('#pec').value;PVE.o=$('#peo').value;PVE.g=$('#peg').checked;PVE.i=$('#pei').checked;PVE.n=$('#pen').checked;
+  $('#pvpg').textContent=`@media print{@page{size:A4 ${PVE.o==='h'?'landscape':'portrait'};margin:12mm 12mm 14mm}}`;
+  const nm=NORMAS[P.norma],cls='sheet '+PVE.o,L1=PVE.c==='*'?C:C.filter(c=>c.code===PVE.c);
+  const hd=t=>`<div class="ph"><h1>${t}</h1><div><b>Proyecto:</b> ${esc(P.nombre||'—')}${P.cui?' · <b>CUI:</b> '+esc(P.cui):''}<br><b>Entidad:</b> ${esc(P.entidad||'—')}${P.ubic?' · <b>Ubicación:</b> '+esc(P.ubic):''}</div><div style="text-align:right"><b>Norma:</b> ${esc(nm.t)}<br><b>Categoría:</b> ${esc(P.cat||'—')} · <b>Fecha:</b> ${esc(P.fecha||new Date().toLocaleDateString('es-PE'))}</div></div>`;
+  let h='';
+  if(PVE.g)h+=`<div class="${cls}">${hd('ESPECIFICACIONES TÉCNICAS DE EQUIPAMIENTO')}<h2 class="fh">CONDICIONES GENERALES</h2><div class="cgx">${esc(P.cg||'—')}</div>${PVE.c==='*'?`<h2 class="fh" style="margin-top:14px">RELACIÓN DE FICHAS</h2><table><thead><tr><th style="width:6%">N°</th><th style="width:12%">Código</th><th>Denominación</th><th style="width:12%">Cantidad</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.code)}</td><td class="l">${esc(ucase(secsFor(c).den||c.desc))}</td><td>${fi(c.q)}</td></tr>`).join('')}</tbody></table>`:''}</div>`;
+  for(const c of L1){const F=secsFor(c);let rows='';
+   for(const[k,v]of[['GRUPO GENÉRICO',F.fam],['DENOMINACIÓN DEL EQUIPAMIENTO',ucase(F.den||c.desc)],['CÓDIGO',c.code]])rows+=`<tr><td class="k">${k}</td><td colspan="2"><b>${esc(v||'—')}</b></td></tr>`;
+   let r2='';
+   for(const[lbl,Lt,items]of F.secs)items.forEach((x,i)=>{r2+=`<tr>${i===0?`<td class="k" rowspan="${items.length}">${esc(lbl)}</td>`:''}<td class="n">${esc(Lt+String(i+1).padStart(2,'0'))}</td><td>${esc(x)}</td></tr>`});
+   if(PVE.i)r2+=`<tr><td class="k">H. IMAGEN REFERENCIAL</td><td class="n">H01</td><td class="im">${F.img?`<img src="${esc(F.img)}" alt="Imagen referencial"><small>IMAGEN REFERENCIAL. NO CORRESPONDE A MARCA NI MODELO ESPECÍFICO.</small>`:'-'}</td></tr>`;
+   h+=`<div class="${cls}">${hd('ESPECIFICACIONES TÉCNICAS DE EQUIPAMIENTO')}<h2 class="fh">${esc(c.code)} · ${esc(ucase(F.den||c.desc))}</h2><div class="fb fhd">CARACTERÍSTICAS TÉCNICAS</div><table class="ft">${rows}</table><div class="fb fsb">ESPECIFICACIONES TÉCNICAS MÍNIMAS REQUERIDAS</div><table class="ft">${r2}</table>${PVE.n?`<div class="fn">Nota: denominación y código según ${esc(nm.t)}. Cantidad: ${fi(c.q)}. Ubicación: ${esc([...c.amb].map(([a,q])=>a+' ('+fi(q)+')').join('; '))}.</div>`:''}</div>`}
+  $('#pvs').innerHTML=h};
+ draw();el.scrollTop=0;el.onchange=e=>{if(e&&e.target&&e.target.id==='pec')$('#peg').checked=e.target.value==='*';draw()};$('#pvX').onclick=()=>{el.classList.remove('on');el.innerHTML=''};
+ $('#pvPr').onclick=()=>{const t=document.title;document.title='Especificaciones tecnicas - '+(P.nombre||'proyecto');window.print();setTimeout(()=>document.title=t,500)}}
 /* vista previa PDF del listado y metrado */
 const PVO={m:'a',p:'',o:'h',z:0,c:1,qn:1,qd:1};
 function prevMet(){const el=$('#pv'),ck=(id,t)=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="${id}" style="width:18px;min-height:0">${t}</label>`;
@@ -377,7 +405,7 @@ function stdDlg(){const G=L.crit,PR=P.rules,off=P.critOff;
   const r={qd:q===''?'':Math.max(0,num(q)),com:m,amb:$('#sa').value};if($('#sp2').value)r.pv=$('#sp2').value;
   if($('#sg').value==='g'){G[c]=r;delete PR[c];const i=off.indexOf(c);if(i>=0)off.splice(i,1)}else PR[c]=r;
   clearOvCode(c);done()}}
-$('#bStd').onclick=stdDlg;$('#bPrev').onclick=prevMet;
+$('#bStd').onclick=stdDlg;$('#bPrev').onclick=prevMet;$('#bPrevE').onclick=prevEE;
 function sanDlg(){const S=L.san,ASK=Object.keys(SANCAT);
  const cnt=r=>R.filter(x=>x.san&&x.code===r.code).length;
  dlg(`<h2>Aparatos sanitarios</h2><p class="mu">Las NTS no listan aparatos sanitarios. La app los agrega por tipo de ambiente según estas reglas (tus criterios, válidos para todos los proyectos), con grupo genérico y provee <b>OC</b> y el comentario «${esc(COM_OC)}». No entran en el presupuesto ni en las EE.TT. de equipamiento. Las cantidades son por ambiente; puedes ajustar cada fila en el listado.</p>
@@ -435,7 +463,7 @@ function vEE(){const C=codes(),q=UP($('#qee').value.trim());$('#cg').value=P.cg;
  if(EE&&OPT&&NRM){const n={opt:0,pro:0,nrm:0,base:0,sin:0};C.forEach(c=>n[stOf(c.code)]++);$('#eeprog').innerHTML=`${C.length} códigos: <b>${n.opt}</b> optimizadas con marcas · ${n.nrm} normalizadas por reglas · ${n.pro} con texto propio · ${n.sin} sin ficha <button class="b s" id="bPend" style="margin-top:6px">Copiar lista de pendientes de optimizar</button>`}else $('#eeprog').textContent='Cargando base de EE.TT…';
  if(!EE||!OPT||!NRM)Promise.all([loadEE(),loadOPT(),loadNRM()]).then(()=>{if(UI.tab==='eett')vEE()});
  ficha(C.find(c=>c.code===UI.eeCode));mat()}
-function optBlock(o){const n=o.secs.reduce((a,x)=>a+x[2].length,0);return`<details class="ref" open><summary>Ficha optimizada · comparada con ${o.comp.brands.filter(b=>b!=='—').length} marcas · ${n} ítems</summary>${o.secs.map(([t,,it])=>`<h4>${esc(t)}</h4><ol>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join('')}<h4>H. IMAGEN REFERENCIAL</h4>${o.img?`<img src="${esc(o.img)}" alt="Imagen referencial" style="max-width:220px;display:block;margin:6px 0">`:'<ol><li>POR DEFINIR.</li></ol>'}</details><p class="note">Esta ficha se usa al exportar las especificaciones técnicas. Su control de cambios y el cuadro de marcas salen en el anexo de sustento.</p>`}
+function optBlock(o){const n=o.secs.reduce((a,x)=>a+x[2].length,0);return`<details class="ref" open><summary>Ficha optimizada · comparada con ${o.comp.brands.filter(b=>b!=='—').length} marcas · ${n} ítems</summary>${o.secs.map(([t,,it])=>`<h4>${esc(t)}</h4><ol>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join('')}<h4>H. IMAGEN REFERENCIAL</h4>${o.img?`<img src="${esc(o.img)}" alt="Imagen referencial" style="max-width:220px;display:block;margin:6px 0">`:'<ol><li>(-)</li></ol>'}</details><p class="note">Esta ficha se usa al exportar las especificaciones técnicas. Su control de cambios y el cuadro de marcas salen en el anexo de sustento.</p>`}
 function nrmBlock(o){const n=o.secs.reduce((a,x)=>a+x[2].length,0);return`<details class="ref"><summary>Ficha normalizada por reglas · ${esc(o.fuente)} · ${n} ítems · ${(o.ch||[]).length} cambios automáticos</summary>${o.secs.map(([t,,it])=>`<h4>${esc(t)}</h4><ol>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join('')}</details>${o.flags.length?`<div class="msg"><b>Revisar:</b><ul style="margin:4px 0 0;padding-left:18px">${o.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}<p class="note">Pendiente de comparación con marcas. Esta versión se usa al exportar mientras no exista una ficha optimizada.</p>`}
 function refBlock(code){const o=optOf(code);if(o)return optBlock(o);const nr=nrmOf(code);if(nr)return nrmBlock(nr);if(!EE)return'<p class="note">Cargando base de EE.TT…</p>';const all=EE.fichas[code];if(!all)return'<p class="note">Este código no tiene ficha en la base de EE.TT.</p>';const r=all[0],n=r.s.reduce((a,x)=>a+x[1].length,0);
  return`<details class="ref"><summary>Ficha de la base de EE.TT · ${esc(r.f)} · ${n} ítems${all.length>1?' · '+all.length+' versiones':''}</summary>${r.s.map(([t,it])=>`<h4>${esc(t)}</h4><ol>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join('')}</details><div class="bar" style="margin:8px 0 4px"><button class="b s" data-useref>Usar como características técnicas</button></div>`}
@@ -786,7 +814,7 @@ async function fichaTable(D,c,F){const w1=2200,w2=700,w3=WD-w1-w2,R2=[];
  for(const[k,v]of[['GRUPO GENÉRICO',F.fam],['DENOMINACIÓN DEL EQUIPAMIENTO',ucase(F.den)],['CÓDIGO',c.code]])R2.push(new D.TableRow({children:[cellD(D,k,w1,{b:1,fill:LIL}),cellD(D,v,w2+w3,{span:2,b:1})]}));
  R2.push(new D.TableRow({children:[cellD(D,'ESPECIFICACIONES TÉCNICAS MÍNIMAS REQUERIDAS',WD,{span:3,b:1,fill:LIL,al:D.AlignmentType.CENTER})]}));
  for(const[lbl,Lt,items]of F.secs)items.forEach((x,i)=>R2.push(new D.TableRow({children:[cellD(D,i===0?lbl:'',w1,{b:1,vm:items.length>1?(i===0?D.VerticalMergeType.RESTART:D.VerticalMergeType.CONTINUE):undefined}),cellD(D,Lt+String(i+1).padStart(2,'0'),w2,{al:D.AlignmentType.CENTER}),cellD(D,x,w3)]})));
- let imgKids=[new D.Paragraph({children:[new D.TextRun({text:'POR DEFINIR.',font:'Arial',size:17})]})];
+ let imgKids=[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({text:'-',font:'Arial',size:17})]})];
  if(F.img){try{const buf=new Uint8Array(await(await fetch(F.img)).arrayBuffer());imgKids=[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.ImageRun({type:'png',data:buf,transformation:{width:270,height:270},altText:{title:'Imagen referencial',description:'Imagen referencial del equipo',name:'imagen'}})]}),new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({text:'IMAGEN REFERENCIAL. NO CORRESPONDE A MARCA NI MODELO ESPECÍFICO.',font:'Arial',size:15,italics:true})]})]}catch(e){}}
  R2.push(new D.TableRow({cantSplit:true,children:[cellD(D,'H. IMAGEN REFERENCIAL',w1,{b:1}),cellD(D,'H01',w2,{al:D.AlignmentType.CENTER}),cellD(D,'',w3,{kids:imgKids})]}));
  return new D.Table({width:{size:WD,type:D.WidthType.DXA},columnWidths:[w1,w2,w3],rows:R2})}
